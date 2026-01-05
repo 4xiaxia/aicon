@@ -13,6 +13,13 @@ from src.models.sentence import Sentence, SentenceStatus
 from src.models.user import User
 from src.models.movie import MovieCharacter, MovieScript, MovieScene, MovieShot, ScriptStatus
 from src.models.video_task import VideoTask, VideoTaskStatus
+from src.models.novel import (
+    NovelStatus, NodeType, NodeStatus, AgentRole, CritiqueType,
+    NovelPublishPlatform, NovelPublishStatus, NovelExportFormat,
+    NovelProject, StoryNode, NodeConnection, CharacterAgent,
+    PlotTemplate, SimulationLog, NodeCritique,
+    NovelPlatformAccount, NovelPublication, ChapterPublishRecord, NovelExport,
+)
 
 __all__ = [
     "Base",
@@ -42,4 +49,24 @@ __all__ = [
     "MovieScene",
     "MovieShot",
     "ScriptStatus",
+    # StoryAlchemist Novel Models
+    "NovelStatus",
+    "NodeType",
+    "NodeStatus",
+    "AgentRole",
+    "CritiqueType",
+    "NovelPublishPlatform",
+    "NovelPublishStatus",
+    "NovelExportFormat",
+    "NovelProject",
+    "StoryNode",
+    "NodeConnection",
+    "CharacterAgent",
+    "PlotTemplate",
+    "SimulationLog",
+    "NodeCritique",
+    "NovelPlatformAccount",
+    "NovelPublication",
+    "ChapterPublishRecord",
+    "NovelExport",
 ]

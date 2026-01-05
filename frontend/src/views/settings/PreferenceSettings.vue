@@ -4,23 +4,6 @@
     <p>自定义应用程序的外观和行为</p>
 
     <el-form :model="preferencesForm" label-width="120px" class="preferences-form">
-      <el-form-item label="主题模式">
-        <el-radio-group v-model="preferencesForm.theme" @change="savePreferences">
-          <el-radio label="light">
-            <div class="preference-option">
-              <el-icon><Sunny /></el-icon>
-              <span>浅色模式</span>
-            </div>
-          </el-radio>
-          <el-radio label="dark">
-            <div class="preference-option">
-              <el-icon><Moon /></el-icon>
-              <span>深色模式</span>
-            </div>
-          </el-radio>
-        </el-radio-group>
-      </el-form-item>
-
       <el-form-item label="界面语言">
         <el-select
           v-model="preferencesForm.language"
@@ -59,34 +42,22 @@
 <script setup>
 import { reactive, onMounted } from 'vue'
 import { useAuthStore } from '@/stores/auth'
-import { Sunny, Moon } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 
 const authStore = useAuthStore()
 
 // 偏好设置表单
 const preferencesForm = reactive({
-  theme: 'light',
   language: 'zh-CN',
   timezone: 'Asia/Shanghai',
   autoSave: true
 })
-
-// 应用主题设置
-const applyTheme = (theme) => {
-  if (theme === 'dark') {
-    document.documentElement.classList.add('dark')
-  } else {
-    document.documentElement.classList.remove('dark')
-  }
-}
 
 // 保存偏好设置
 const savePreferences = async () => {
   try {
     const updateData = {
       preferences: {
-        theme: preferencesForm.theme,
         autoSave: preferencesForm.autoSave
       },
       timezone: preferencesForm.timezone,
@@ -94,7 +65,6 @@ const savePreferences = async () => {
     }
 
     await authStore.updateProfile(updateData)
-    applyTheme(preferencesForm.theme)
     ElMessage.success('偏好设置已保存')
   } catch (error) {
     console.error('保存偏好设置失败:', error)
@@ -107,22 +77,16 @@ const loadPreferences = async () => {
   try {
     if (authStore.user) {
       if (authStore.user.preferences) {
-        preferencesForm.theme = authStore.user.preferences.theme || 'light'
         preferencesForm.autoSave = authStore.user.preferences.autoSave !== undefined ? authStore.user.preferences.autoSave : true
       }
-
       preferencesForm.language = authStore.user.language || 'zh-CN'
       preferencesForm.timezone = authStore.user.timezone || 'Asia/Shanghai'
-
-      applyTheme(preferencesForm.theme)
     }
   } catch (error) {
     console.error('加载偏好设置失败:', error)
-    preferencesForm.theme = 'light'
     preferencesForm.language = 'zh-CN'
     preferencesForm.timezone = 'Asia/Shanghai'
     preferencesForm.autoSave = true
-    applyTheme(preferencesForm.theme)
   }
 }
 
@@ -140,7 +104,7 @@ onMounted(() => {
   font-size: var(--text-xl);
   font-weight: 600;
   margin-bottom: var(--space-xs);
-  color: var(--text-primary);
+  color: #303133;
 }
 
 .setting-section > p {

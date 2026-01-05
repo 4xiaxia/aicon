@@ -532,7 +532,7 @@
     align-items: center;
     gap: var(--space-md);
     padding: var(--space-md);
-    background: var(--bg-primary);
+    background: #ffffff;
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-primary);
     box-shadow: var(--shadow-sm);
@@ -541,7 +541,7 @@
   .page-title {
     font-size: var(--text-xl);
     font-weight: 600;
-    color: var(--text-primary);
+    color: #303133;
     margin: 0;
     flex: 1;
   }
@@ -557,7 +557,7 @@
   :deep(.el-card__header) {
     padding: var(--space-xl);
     background: linear-gradient(135deg, rgba(99, 102, 241, 0.02), rgba(139, 92, 246, 0.02));
-    border-bottom: 1px solid var(--border-primary);
+    border-bottom: 1px solid #e4e7ed;
   }
 
   :deep(.el-card__body) {
@@ -574,7 +574,7 @@
   .card-title {
     font-size: var(--text-lg);
     font-weight: 600;
-    color: var(--text-primary);
+    color: #303133;
     margin: 0;
   }
 
@@ -600,7 +600,7 @@
   .info-section h3 {
     font-size: var(--text-lg);
     font-weight: 600;
-    color: var(--text-primary);
+    color: #303133;
     margin: 0 0 var(--space-lg) 0;
     display: flex;
     align-items: center;
@@ -621,7 +621,7 @@
   .stat-item {
     text-align: center;
     padding: var(--space-lg);
-    background: var(--bg-primary);
+    background: #ffffff;
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-primary);
     margin-bottom: var(--space-md);
@@ -631,7 +631,7 @@
   .stat-item:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-md);
-    border-color: var(--primary-color);
+    border-color: #409eff;
   }
 
   .stat-value {
@@ -674,7 +674,7 @@
   .progress-card h3 {
     font-size: var(--text-base);
     font-weight: 600;
-    color: var(--text-primary);
+    color: #303133;
     margin: 0 0 var(--space-md) 0;
   }
 
@@ -693,7 +693,7 @@
 
   :deep(.el-descriptions__label) {
     font-weight: 500;
-    color: var(--text-primary);
+    color: #303133;
     background: var(--bg-secondary);
   }
 
@@ -735,13 +735,13 @@
   }
 
   .action-buttons .el-button--default {
-    border-color: var(--border-primary);
-    background: var(--bg-primary);
-    color: var(--text-primary);
+    border-color: #e4e7ed;
+    background: #ffffff;
+    color: #303133;
   }
 
   .action-buttons .el-button--default:hover {
-    border-color: var(--primary-color);
+    border-color: #409eff;
     background: rgba(99, 102, 241, 0.05);
     transform: translateY(-1px);
   }
@@ -770,7 +770,7 @@
     justify-content: center;
     min-height: 400px;
     padding: var(--space-xl);
-    background: var(--bg-primary);
+    background: #ffffff;
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-primary);
   }

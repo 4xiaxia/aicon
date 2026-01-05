@@ -168,7 +168,7 @@ const projectsStore = useProjectsStore()
 
 <style scoped>
 .list-view {
-  background: var(--bg-primary);
+  background: #ffffff;
   border-radius: var(--radius-xl);
   border: 1px solid var(--border-primary);
   overflow: hidden;
@@ -177,11 +177,11 @@ const projectsStore = useProjectsStore()
 }
 
 :deep(.el-table) {
-  --el-table-border-color: var(--border-primary);
+  --el-table-border-color: #e4e7ed;
   --el-table-header-bg-color: var(--bg-secondary);
   --el-table-row-hover-bg-color: rgba(32, 33, 36, 0.03);
-  --el-table-text-color: var(--text-primary);
-  --el-table-header-text-color: var(--text-primary);
+  --el-table-text-color: #303133;
+  --el-table-header-text-color: #303133;
   font-size: var(--text-sm);
 }
 
@@ -191,11 +191,11 @@ const projectsStore = useProjectsStore()
   background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
   border-bottom: 2px solid var(--border-primary);
   padding: var(--space-md) var(--space-sm);
-  color: var(--text-primary);
+  color: #303133;
 }
 
 :deep(.el-table td) {
-  border-bottom: 1px solid var(--border-primary);
+  border-bottom: 1px solid #e4e7ed;
   padding: var(--space-lg) var(--space-sm);
   vertical-align: middle;
 }
@@ -227,7 +227,7 @@ const projectsStore = useProjectsStore()
   flex: 1;
   min-width: 0;
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
 }
 
 .status-cell {
@@ -291,7 +291,7 @@ const projectsStore = useProjectsStore()
 :deep(.el-tag--info) {
   background: rgba(32, 33, 36, 0.05);
   color: var(--text-secondary);
-  border-color: var(--border-primary);
+  border-color: #e4e7ed;
 }
 
 /* 响应式设计 */

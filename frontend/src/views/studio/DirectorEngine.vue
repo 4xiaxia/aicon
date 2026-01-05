@@ -503,7 +503,7 @@ const handleExportToJianYing = async () => {
 
 /* 工具栏样式 */
 .toolbar {
-  background: var(--bg-primary);
+  background: #ffffff;
   border: 1px solid var(--border-primary);
   border-radius: var(--radius-lg);
   padding: var(--space-lg);

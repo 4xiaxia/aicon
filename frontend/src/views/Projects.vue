@@ -546,7 +546,7 @@
 .page-title {
   font-size: var(--text-xl);
   font-weight: 700;
-  color: var(--text-primary);
+  color: #303133;
   margin: 0;
   line-height: 1.2;
 }
@@ -576,14 +576,14 @@
 }
 
 .list-view {
-  background: var(--bg-primary);
+  background: #ffffff;
   border-radius: var(--radius-xl);
   border: 1px solid var(--border-primary);
   overflow: hidden;
 }
 
 .detail-view {
-  background: var(--bg-primary);
+  background: #ffffff;
   border-radius: var(--radius-xl);
   border: 1px solid var(--border-primary);
   overflow: hidden;
@@ -601,7 +601,7 @@
 
 .file-content {
   font-size: var(--text-sm);
-  color: var(--text-primary);
+  color: #303133;
   line-height: 1.6;
   white-space: pre-wrap;
   font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
@@ -663,12 +663,12 @@
   .list-view,
   .detail-view {
     background: var(--bg-dark);
-    border-color: var(--border-primary);
+    border-color: #e4e7ed;
   }
 
   .file-content {
     background: var(--bg-dark);
-    border-color: var(--border-primary);
+    border-color: #e4e7ed;
   }
 }
 </style>

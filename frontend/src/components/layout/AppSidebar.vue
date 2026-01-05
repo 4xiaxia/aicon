@@ -84,7 +84,8 @@ import {
   Promotion,
   Setting,
   Key,
-  Headset
+  Headset,
+  Edit
 } from '@element-plus/icons-vue'
 
 // Props
@@ -111,6 +112,12 @@ const menuItems = [
     path: '/dashboard',
     icon: House,
     badge: null
+  },
+  {
+    title: '小说创作',
+    path: '/novel',
+    icon: Edit,
+    badge: 'NEW'
   },
   {
     title: '项目管理',
@@ -172,7 +179,7 @@ const isActive = (path) => {
   height: 100vh;
   width: 260px;
   background: var(--bg-secondary);
-  border-right: 1px solid var(--border-primary);
+  border-right: 1px solid #e4e7ed;
   display: flex;
   flex-direction: column;
   z-index: 200;
@@ -186,7 +193,7 @@ const isActive = (path) => {
 /* 侧边栏头部 */
 .sidebar-header {
   padding: var(--space-lg);
-  border-bottom: 1px solid var(--border-primary);
+  border-bottom: 1px solid #e4e7ed;
   height: 72px;
   display: flex;
   align-items: center;
@@ -216,14 +223,14 @@ const isActive = (path) => {
   font-size: 28px;
   color: var(--primary-color);
   padding: var(--space-sm);
-  background: rgba(99, 102, 241, 0.1);
+  background: var(--primary-lighter);
   border-radius: var(--radius-lg);
 }
 
 .logo-text {
   font-size: var(--text-xl);
   font-weight: 700;
-  color: var(--text-primary);
+  color: #303133;
   letter-spacing: 0.5px;
 }
 
@@ -242,7 +249,7 @@ const isActive = (path) => {
 }
 
 .toggle-btn:hover {
-  background: rgba(99, 102, 241, 0.08);
+  background: var(--bg-tertiary);
   color: var(--primary-color);
 }
 
@@ -282,13 +289,13 @@ const isActive = (path) => {
 
 .nav-link:hover {
   color: var(--primary-color);
-  background: rgba(99, 102, 241, 0.08);
+  background: var(--bg-tertiary);
   transform: translateX(4px);
 }
 
 .nav-link.active {
   color: var(--primary-color);
-  background: rgba(99, 102, 241, 0.12);
+  background: var(--primary-lighter);
 }
 
 .nav-link.active::before {
@@ -347,13 +354,13 @@ const isActive = (path) => {
   align-items: center;
   gap: var(--space-md);
   padding: var(--space-md);
-  background: rgba(99, 102, 241, 0.05);
+  background: var(--bg-tertiary);
   border-radius: var(--radius-lg);
   transition: all var(--transition-base);
 }
 
 .user-card:hover {
-  background: rgba(99, 102, 241, 0.08);
+  background: var(--primary-lighter);
 }
 
 .user-info {
@@ -363,7 +370,7 @@ const isActive = (path) => {
 
 .user-name {
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
   font-size: var(--text-sm);
   white-space: nowrap;
   overflow: hidden;
@@ -416,7 +423,7 @@ const isActive = (path) => {
 
   .sidebar-header,
   .sidebar-footer {
-    border-color: var(--border-primary);
+    border-color: #e4e7ed;
   }
 }
 

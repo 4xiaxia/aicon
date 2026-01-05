@@ -186,7 +186,7 @@ watch(() => props.visible, (newVal) => {
   flex-direction: column;
   align-items: center;
   gap: var(--space-sm);
-  color: var(--text-tertiary);
+  color: #909399;
   padding: var(--space-xl);
 }
 

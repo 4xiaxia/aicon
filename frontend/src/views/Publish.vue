@@ -499,7 +499,7 @@ onMounted(async () => {
   gap: 12px;
   font-size: 28px;
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
   margin: 0 0 8px 0;
 }
 
@@ -539,7 +539,7 @@ onMounted(async () => {
 .account-name {
   font-size: 16px;
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
 }
 
 .login-time {
@@ -549,7 +549,7 @@ onMounted(async () => {
 }
 
 .publish-tabs {
-  background: white;
+  background: #ffffff;
   border-radius: 8px;
   padding: 16px;
 }
@@ -597,7 +597,7 @@ onMounted(async () => {
   font-size: 16px;
   font-weight: 600;
   margin: 0 0 12px 0;
-  color: var(--text-primary);
+  color: #303133;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -644,7 +644,7 @@ onMounted(async () => {
   font-size: 16px;
   font-weight: 600;
   margin: 0;
-  color: var(--text-primary);
+  color: #303133;
 }
 
 .task-info {
@@ -677,7 +677,7 @@ onMounted(async () => {
 }
 
 .cover-uploader:hover {
-  border-color: var(--primary-color);
+  border-color: #409eff;
 }
 
 .cover-uploader-icon {

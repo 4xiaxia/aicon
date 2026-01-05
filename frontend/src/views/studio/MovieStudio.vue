@@ -549,7 +549,7 @@ watch(projectId, (newId) => {
 .studio-sidebar-left {
   width: 280px;
   flex-shrink: 0;
-  background: white;
+  background: #ffffff;
   border-right: 1px solid #e4e7ed;
   overflow: hidden;
 }
@@ -563,7 +563,7 @@ watch(projectId, (newId) => {
 
 .studio-header {
   padding: 16px 24px;
-  background: white;
+  background: #ffffff;
   border-bottom: 1px solid #e4e7ed;
   display: flex;
   align-items: center;
@@ -603,7 +603,7 @@ watch(projectId, (newId) => {
 }
 
 .info-panel {
-  background: white;
+  background: #ffffff;
   border-radius: 8px;
   padding: 40px 20px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);

@@ -259,7 +259,7 @@ const handleClose = () => {
 
   &.selected {
     border-color: #67c23a;
-    background-color: #f0f9ff;
+    background-color: #f5f7fa;
   }
 }
 
@@ -317,7 +317,7 @@ const handleClose = () => {
     font-size: 12px;
     color: #909399;
     padding: 2px 8px;
-    background-color: #f4f4f5;
+    background-color: #f5f7fa;
     border-radius: 4px;
   }
 }

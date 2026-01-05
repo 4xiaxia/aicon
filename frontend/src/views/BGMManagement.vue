@@ -241,7 +241,7 @@ const handleUploadSuccess = () => {
 .stat-value {
   font-size: 24px;
   font-weight: bold;
-  color: var(--text-primary);
+  color: #303133;
 }
 
 .stat-label {

@@ -187,7 +187,7 @@ const getStatusText = (status) => {
 }
 
 .missing-item {
-  background: var(--bg-primary);
+  background: #ffffff;
 }
 
 .item-header {
@@ -210,7 +210,7 @@ const getStatusText = (status) => {
 }
 
 .item-content {
-  color: var(--text-primary);
+  color: #303133;
   font-size: var(--text-sm);
   line-height: var(--leading-relaxed);
 }

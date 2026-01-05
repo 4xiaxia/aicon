@@ -252,7 +252,7 @@ const downloadVideo = () => {
 }
 
 .value {
-  color: var(--text-primary);
+  color: #303133;
   font-weight: 500;
 }
 

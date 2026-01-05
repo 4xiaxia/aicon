@@ -8,24 +8,34 @@ AICG内容分发平台是一个AI驱动的长文本到视频自动转换系统�
 
 ## 开发环境设置
 
-### 基础设施启动
+### 🚀 一键启动 (推荐)
 ```bash
-./scripts/start.sh
+./scripts/dev.sh          # 启动全部服务 (Docker + 后端 + 前端 + Celery)
+./scripts/dev.sh stop     # 停止全部服务
+./scripts/dev.sh restart  # 重启全部服务
 ```
 
-### 后端开发
+### 分步启动 (可选)
+
+**基础设施:**
+```bash
+./scripts/start.sh        # 仅启动 Docker 服务 (PostgreSQL, Redis, MinIO)
+```
+
+**后端:**
 ```bash
 cd backend
 uv sync                          # 安装依赖
 alembic upgrade head             # 数据库迁移
-uvicorn src.main:app --reload --host 0.0.0.0 --port 8000  # 开发服务器
+uvicorn src.main:app --reload --host 0.0.0.0 --port 8000  # API服务
+celery -A src.tasks.app worker --loglevel=info            # 后台任务 (新终端)
 ```
 
-### 前端开发
+**前端:**
 ```bash
 cd frontend
 npm install                     # 安装依赖
-npm run dev                     # 开发服务器（默认端口3000，会自动检测占用）
+npm run dev                     # 开发服务器
 ```
 
 ### 服务地址

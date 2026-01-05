@@ -391,7 +391,7 @@ onMounted(() => {
 .page-header h1 {
   font-size: 28px;
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
   margin: 0 0 8px 0;
 }
 
@@ -423,7 +423,7 @@ onMounted(() => {
 .command-section h4 {
   font-size: 16px;
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
   margin: 0 0 12px 0;
 }
 
@@ -446,7 +446,7 @@ onMounted(() => {
   align-items: center;
   padding: 12px 16px;
   background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-primary);
+  border-bottom: 1px solid #e4e7ed;
 }
 
 .command-text {

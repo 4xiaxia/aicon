@@ -186,7 +186,7 @@ defineExpose({
 
 .selector-header {
   padding: 15px;
-  border-bottom: 1px solid #ebeef5;
+  border-bottom: 1px solid #e4e7ed;
 }
 
 .selector-header h3 {
@@ -200,7 +200,7 @@ defineExpose({
   display: flex;
   gap: 15px;
   font-size: 12px;
-  border-bottom: 1px solid #ebeef5;
+  border-bottom: 1px solid #e4e7ed;
   overflow-x: auto;
 }
 

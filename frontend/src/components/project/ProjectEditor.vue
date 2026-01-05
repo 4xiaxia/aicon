@@ -191,7 +191,7 @@ defineExpose({
 /* 表单项样式优化 */
 :deep(.el-form-item__label) {
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
 }
 
 :deep(.el-input__wrapper) {
@@ -199,11 +199,11 @@ defineExpose({
 }
 
 :deep(.el-input__wrapper:hover) {
-  border-color: var(--primary-color);
+  border-color: #409eff;
 }
 
 :deep(.el-input__wrapper.is-focus) {
-  border-color: var(--primary-color);
+  border-color: #409eff;
   box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
 }
 
@@ -212,11 +212,11 @@ defineExpose({
 }
 
 :deep(.el-textarea__inner:hover) {
-  border-color: var(--primary-color);
+  border-color: #409eff;
 }
 
 :deep(.el-textarea__inner:focus) {
-  border-color: var(--primary-color);
+  border-color: #409eff;
   box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
 }
 

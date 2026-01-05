@@ -86,7 +86,7 @@ defineEmits(['detect', 'generate-avatar', 'delete-character', 'batch-generate'])
 
 .sidebar-header {
   padding: 15px;
-  border-bottom: 1px solid #ebeef5;
+  border-bottom: 1px solid #e4e7ed;
   display: flex;
   justify-content: space-between;
   align-items: center;

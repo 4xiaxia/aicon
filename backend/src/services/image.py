@@ -79,16 +79,16 @@ async def process_sentence(
             # 检查是否是 base64 响应（Gemini）还是 URL 响应（其他）
             image_data = result.data[0]
 
-            # gemini 格式要特殊处理
+            # Base64 格式处理 (Gemini, FLUX, gpt-image 等模型)
             if hasattr(image_data, 'b64_json') and image_data.b64_json:
-                # Gemini 返回 base64 数据
                 import base64
-                logger.info(f"[LLM] 使用 base64 数据（Gemini 模型）")
+                logger.info(f"[LLM] 使用 base64 数据")
 
                 b64_string = image_data.b64_json
-                content_type = image_data.mime
+                # 兼容处理：Gemini 有 mime 属性，其他模型默认 PNG
+                content_type = getattr(image_data, 'mime', None) or 'image/png'
                 file_ext = content_type.split('/')[-1]
-                logger.info(f"[LLM] Base64 字符串长度: {len(b64_string)},ContentType:{content_type}")
+                logger.info(f"[LLM] Base64 字符串长度: {len(b64_string)}, ContentType: {content_type}")
 
                 try:
                     content = base64.b64decode(b64_string)

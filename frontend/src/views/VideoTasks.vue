@@ -404,7 +404,7 @@ const downloadVideo = (row) => {
 .header-left h2 {
   margin: 0 0 8px 0;
   font-size: 24px;
-  color: var(--text-primary);
+  color: #303133;
 }
 
 .subtitle {
@@ -477,7 +477,7 @@ const downloadVideo = (row) => {
 
 .chapter-title {
   font-weight: 500;
-  color: var(--text-primary);
+  color: #303133;
 }
 
 .project-title {

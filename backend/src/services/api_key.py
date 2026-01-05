@@ -242,6 +242,43 @@ class APIKeyService(BaseService):
         return api_keys
 
 
+    # 模型分类规则 - 基于模型名称关键词匹配
+    MODEL_TYPE_PATTERNS = {
+        "image": [
+            "dall-e", "flux", "imagen", "cogview", "seedream", "jimeng",
+            "gpt-image", "sora_image", "gpt-4o-image", "ideogram", "stable-diffusion",
+            "midjourney", "qwen-image", "ernie-irag", "gemini-*-image"
+        ],
+        "video": [
+            "veo", "sora", "wan2", "jimeng-*-video", "kling", "runway"
+        ],
+        "audio": [
+            "tts", "whisper", "audio"
+        ],
+        "embedding": [
+            "embedding", "bge-", "gte-", "jina-embed", "text-embedding"
+        ],
+        "reranking": [
+            "rerank", "bge-reranker"
+        ],
+        "transcribe": [
+            "whisper", "distil-whisper"
+        ]
+    }
+    
+    def _classify_model(self, model_id: str, model_type: str) -> bool:
+        """根据模型ID判断是否属于指定类型"""
+        import re
+        model_lower = model_id.lower()
+        
+        patterns = self.MODEL_TYPE_PATTERNS.get(model_type, [])
+        for pattern in patterns:
+            # 支持简单通配符
+            regex = pattern.replace("*", ".*").lower()
+            if re.search(regex, model_lower):
+                return True
+        return False
+
     async def get_models(self, key_id: str, user_id: str, model_type: str = "text") -> List[str]:
         """
         获取API密钥可用的模型列表
@@ -249,7 +286,7 @@ class APIKeyService(BaseService):
         Args:
             key_id: API密钥ID
             user_id: 用户ID
-            model_type: 模型类型 (text/image/video)
+            model_type: 模型类型 (text/image/video/audio/embedding/reranking)
             
         Returns:
             List[str]: 模型列表
@@ -259,11 +296,10 @@ class APIKeyService(BaseService):
         
         provider = api_key.provider.lower()
         
-        # SiliconFlow provider - 从API获取模型列表
+        # SiliconFlow provider - 从API获取模型列表（支持type参数）
         if provider == 'siliconflow':
             import httpx
             try:
-                # 获取解密后的key
                 decrypted_key = api_key.get_api_key()
                 
                 async with httpx.AsyncClient() as client:
@@ -284,18 +320,66 @@ class APIKeyService(BaseService):
                 logger.error(f"获取SiliconFlow模型异常: {e}")
                 return []
         
-        # Custom provider - 返回预定义模型列表
+        # Custom provider (如AIHubMix) - 动态获取并按类型过滤
         elif provider == 'custom':
-            if model_type == "image":
-                return ['gemini-3-pro-image-preview', 'dall-e-3', 'doubao-seedream-3-0-t2i-250415', 'doubao-seedream-4-0-250828', 'sora_image']
-            elif model_type == "audio":
-                return ['gpt-4o-mini-tts', 'tts-1']
-            elif model_type == "video":
-                return ['veo3.1-components','veo_3_1-fast', 'veo_3_1']
-            else:  # text
-                return ['gemini-3-pro-preview','gemini-3-flash-preview', 'deepseek-chat', 'deepseek-r1']
+            import httpx
+            
+            # 获取base_url，默认为AIHubMix
+            base_url = api_key.base_url or "https://aihubmix.com/v1"
+            base_url = base_url.rstrip("/")
+            
+            try:
+                decrypted_key = api_key.get_api_key()
+                
+                async with httpx.AsyncClient() as client:
+                    response = await client.get(
+                        f"{base_url}/models",
+                        headers={"Authorization": f"Bearer {decrypted_key}"},
+                        timeout=15.0
+                    )
+                    
+                    if response.status_code == 200:
+                        data = response.json()
+                        all_models = [model["id"] for model in data.get("data", [])]
+                        
+                        # 按类型过滤
+                        if model_type == "text":
+                            # text类型：排除其他所有类型的模型
+                            filtered = []
+                            for m in all_models:
+                                is_other_type = False
+                                for other_type in ["image", "video", "audio", "embedding", "reranking", "transcribe"]:
+                                    if self._classify_model(m, other_type):
+                                        is_other_type = True
+                                        break
+                                if not is_other_type:
+                                    filtered.append(m)
+                            return filtered[:50]  # 限制返回数量
+                        else:
+                            # 其他类型：按模式匹配
+                            filtered = [m for m in all_models if self._classify_model(m, model_type)]
+                            return filtered
+                    else:
+                        logger.warning(f"获取Custom模型失败: {response.status_code}, 使用默认列表")
+                        return self._get_default_models(model_type)
+                        
+            except Exception as e:
+                logger.error(f"获取Custom模型异常: {e}, 使用默认列表")
+                return self._get_default_models(model_type)
         
         return []
+    
+    def _get_default_models(self, model_type: str) -> List[str]:
+        """获取默认模型列表（API调用失败时的后备）"""
+        defaults = {
+            "image": ['gemini-3-pro-image-preview', 'dall-e-3', 'flux-2-pro', 'doubao-seedream-4-0-250828', 'gpt-image-1'],
+            "audio": ['gpt-4o-mini-tts', 'tts-1', 'tts-1-hd'],
+            "video": ['veo-3', 'sora-2', 'wan2.6-t2v'],
+            "text": ['gemini-3-pro-preview', 'gpt-4o', 'claude-3-5-sonnet-latest', 'deepseek-chat'],
+            "embedding": ['text-embedding-3-large', 'text-embedding-3-small'],
+            "reranking": ['jina-reranker-v3', 'BAAI/bge-reranker-v2-m3']
+        }
+        return defaults.get(model_type, [])
 
 
 __all__ = [

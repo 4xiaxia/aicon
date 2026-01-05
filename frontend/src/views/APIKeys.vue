@@ -369,7 +369,7 @@ onMounted(() => {
   font-size: 28px;
   font-weight: 600;
   margin-bottom: 8px;
-  color: var(--text-primary);
+  color: #303133;
   letter-spacing: -0.5px;
 }
 
@@ -405,7 +405,7 @@ onMounted(() => {
   border-radius: 4px;
   font-family: 'Courier New', monospace;
   font-size: 12px;
-  color: var(--text-primary);
+  color: #303133;
   border: 1px solid var(--border-primary);
 }
 
@@ -417,7 +417,7 @@ onMounted(() => {
 
 .form-tip {
   font-size: 12px;
-  color: var(--text-tertiary);
+  color: #909399;
   margin-top: 4px;
   line-height: 1.5;
 }
@@ -429,16 +429,16 @@ onMounted(() => {
 
 :deep(.el-table th) {
   background-color: var(--bg-secondary);
-  color: var(--text-primary);
+  color: #303133;
   font-weight: 600;
 }
 
 :deep(.el-table td) {
-  color: var(--text-primary);
+  color: #303133;
 }
 
 :deep(.el-table__empty-text) {
-  color: var(--text-tertiary);
+  color: #909399;
 }
 
 @media (max-width: 768px) {

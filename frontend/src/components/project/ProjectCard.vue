@@ -135,7 +135,7 @@ const getFileTypeColor = (fileType) => {
 
 <style scoped>
 .project-card {
-  background: var(--bg-primary);
+  background: #ffffff;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-primary);
   transition: all var(--transition-fast);
@@ -147,7 +147,7 @@ const getFileTypeColor = (fileType) => {
 }
 
 .project-card:hover {
-  border-color: var(--primary-color);
+  border-color: #409eff;
   box-shadow: var(--shadow-md);
 }
 
@@ -157,7 +157,7 @@ const getFileTypeColor = (fileType) => {
   gap: var(--space-md);
   padding: var(--space-md);
   background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-primary);
+  border-bottom: 1px solid #e4e7ed;
 }
 
 .file-icon {
@@ -174,7 +174,7 @@ const getFileTypeColor = (fileType) => {
 .card-title {
   font-size: var(--text-base);
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
   margin: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -235,7 +235,7 @@ const getFileTypeColor = (fileType) => {
 .stat-item .el-text:first-child {
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
   line-height: 1;
 }
 

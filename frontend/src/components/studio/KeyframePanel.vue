@@ -417,7 +417,7 @@ const handlePreviewImage = (url) => {
 
 <style scoped>
 .keyframe-panel {
-  background: white;
+  background: #ffffff;
   border-radius: 8px;
   padding: 20px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -471,7 +471,7 @@ const handlePreviewImage = (url) => {
   border-radius: 8px;
   padding: 16px;
   transition: all 0.3s;
-  background: white;
+  background: #ffffff;
 }
 
 .keyframe-card:hover {

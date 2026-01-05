@@ -780,7 +780,7 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   height: 100vh;
-  background: var(--bg-primary);
+  background: #ffffff;
 }
 
 .studio-header {
@@ -789,7 +789,7 @@ onMounted(async () => {
   align-items: center;
   padding: var(--space-md) var(--space-lg);
   background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-primary);
+  border-bottom: 1px solid #e4e7ed;
   box-shadow: var(--shadow-sm);
   z-index: 10;
 }
@@ -803,7 +803,7 @@ onMounted(async () => {
 .project-title {
   font-size: var(--text-lg);
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
 }
 
 .studio-stats {
@@ -811,7 +811,7 @@ onMounted(async () => {
   gap: var(--space-lg);
   padding: var(--space-md) var(--space-lg);
   background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-primary);
+  border-bottom: 1px solid #e4e7ed;
 }
 
 .stat-item {
@@ -819,7 +819,7 @@ onMounted(async () => {
   flex-direction: column;
   align-items: center;
   padding: var(--space-sm) var(--space-md);
-  background: var(--bg-primary);
+  background: #ffffff;
   border-radius: var(--radius-md);
   min-width: 100px;
 }
@@ -895,7 +895,7 @@ onMounted(async () => {
   width: 40px;
   background: var(--bg-secondary);
   border-left: 1px solid var(--border-primary);
-  border-right: 1px solid var(--border-primary);
+  border-right: 1px solid #e4e7ed;
   display: flex;
   flex-direction: column;
   align-items: center;

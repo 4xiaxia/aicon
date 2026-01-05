@@ -354,7 +354,7 @@ const changePassword = async () => {
   font-size: var(--text-xl);
   font-weight: 600;
   margin-bottom: var(--space-xs);
-  color: var(--text-primary);
+  color: #303133;
 }
 
 .setting-section > p {
@@ -369,7 +369,7 @@ const changePassword = async () => {
 }
 
 .security-card {
-  background: var(--bg-primary);
+  background: #ffffff;
   border: 1px solid var(--border-primary);
   border-radius: var(--radius-lg);
   padding: var(--space-lg);
@@ -411,7 +411,7 @@ const changePassword = async () => {
   font-size: var(--text-lg);
   font-weight: 600;
   margin: 0 0 var(--space-xs) 0;
-  color: var(--text-primary);
+  color: #303133;
 }
 
 .card-content p {
@@ -442,7 +442,7 @@ const changePassword = async () => {
 .dialog-title h3 {
   margin: 0;
   font-size: var(--text-lg);
-  color: var(--text-primary);
+  color: #303133;
 }
 
 .dialog-title p {
@@ -504,7 +504,7 @@ const changePassword = async () => {
   align-items: center;
   gap: 4px;
   font-size: var(--text-xs);
-  color: var(--text-tertiary);
+  color: #909399;
 }
 
 .requirement-item.satisfied {
@@ -520,7 +520,7 @@ const changePassword = async () => {
   align-items: center;
   gap: 4px;
   font-size: var(--text-xs);
-  color: var(--text-tertiary);
+  color: #909399;
 }
 
 .match-item.matched {

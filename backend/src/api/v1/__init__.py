@@ -43,6 +43,10 @@ from .movie_scenes import router as movie_scenes_router
 from .movie_shots import router as movie_shots_router
 from .movie_transitions import router as movie_transitions_router
 from .generation_history import router as generation_history_router
+# StoryAlchemist 小说创作系统
+from .novel_projects import router as novel_projects_router
+from .novel_nodes import router as novel_nodes_router
+from .novel_characters import router as novel_characters_router
 
 # 注册路由
 api_router.include_router(auth_router, prefix="/auth", tags=["认证"])
@@ -68,5 +72,9 @@ api_router.include_router(movie_scenes_router, prefix="/movie", tags=["电影-�
 api_router.include_router(movie_shots_router, prefix="/movie", tags=["电影-分镜管理"])
 api_router.include_router(movie_transitions_router, prefix="/movie", tags=["电影-过渡视频"])
 api_router.include_router(generation_history_router, prefix="/movie", tags=["电影-生成历史"])
+# StoryAlchemist 小说创作系统路由
+api_router.include_router(novel_projects_router, prefix="/novel/projects", tags=["小说-项目管理"])
+api_router.include_router(novel_nodes_router, prefix="/novel", tags=["小说-节点管理"])
+api_router.include_router(novel_characters_router, prefix="/novel", tags=["小说-角色管理"])
 
 __all__ = ["api_router"]

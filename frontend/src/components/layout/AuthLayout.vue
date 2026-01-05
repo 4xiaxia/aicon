@@ -152,14 +152,14 @@ defineProps({
 .logo-text {
   font-size: var(--text-xl);
   font-weight: 700;
-  color: var(--text-primary);
+  color: #303133;
   letter-spacing: 0.5px;
 }
 
 .auth-title {
   font-size: var(--text-xl);
   font-weight: 700;
-  color: var(--text-primary);
+  color: #303133;
   margin: 0 0 var(--space-sm) 0;
   line-height: 1.2;
 }
@@ -181,7 +181,7 @@ defineProps({
 }
 
 .form-container {
-  background: var(--bg-primary);
+  background: #ffffff;
   border-radius: var(--radius-xl);
   border: 1px solid var(--border-primary);
   box-shadow: var(--shadow-lg);
@@ -211,7 +211,7 @@ defineProps({
 }
 
 .footer-link {
-  color: var(--text-tertiary);
+  color: #909399;
   text-decoration: none;
   font-size: var(--text-xs);
   transition: color var(--transition-base);
@@ -222,12 +222,12 @@ defineProps({
 }
 
 .separator {
-  color: var(--text-tertiary);
+  color: #909399;
   font-size: var(--text-xs);
 }
 
 .copyright {
-  color: var(--text-tertiary);
+  color: #909399;
   font-size: 10px;
   line-height: 1.4;
   opacity: 0.7;
@@ -371,7 +371,7 @@ defineProps({
 @media (prefers-color-scheme: dark) {
   .form-container {
     background: rgba(30, 30, 30, 0.95);
-    border-color: var(--border-primary);
+    border-color: #e4e7ed;
   }
 
   .background-pattern {

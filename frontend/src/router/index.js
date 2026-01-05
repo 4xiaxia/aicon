@@ -17,6 +17,10 @@ const Publish = () => import('@/views/Publish.vue')
 const APIKeys = () => import('@/views/APIKeys.vue')
 const Settings = () => import('@/views/Settings.vue')
 
+// 小说创作系统页面
+const NovelProjects = () => import('@/views/novel/NovelProjects.vue')
+const NovelStudio = () => import('@/views/novel/NovelStudio.vue')
+
 const routes = [
   {
     path: '/',
@@ -196,6 +200,26 @@ const routes = [
         path: '',
         name: 'SettingsPage',
         component: Settings
+      }
+    ]
+  },
+  // 小说创作系统 StoryAlchemist
+  {
+    path: '/novel',
+    name: 'Novel',
+    component: MainLayout,
+    meta: { requiresAuth: true },
+    children: [
+      {
+        path: '',
+        name: 'NovelProjectsPage',
+        component: NovelProjects
+      },
+      {
+        path: ':projectId/studio',
+        name: 'NovelStudio',
+        component: NovelStudio,
+        props: true
       }
     ]
   }

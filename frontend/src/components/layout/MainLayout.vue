@@ -231,7 +231,7 @@ onMounted(() => {
 /* 应用头部 */
 .app-header {
   background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-primary);
+  border-bottom: 1px solid #e4e7ed;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -299,7 +299,7 @@ onMounted(() => {
 
 .breadcrumb-link:hover {
   color: var(--primary-color);
-  background: rgba(99, 102, 241, 0.08);
+  background: var(--bg-tertiary);
   transform: translateY(-1px);
 }
 
@@ -308,7 +308,7 @@ onMounted(() => {
   align-items: center;
   gap: var(--space-xs);
   padding: var(--space-xs) var(--space-sm);
-  color: var(--text-primary);
+  color: #303133;
   font-weight: 600;
 }
 
@@ -320,7 +320,7 @@ onMounted(() => {
 }
 
 .breadcrumb-item:not(.is-current) .breadcrumb-icon {
-  color: var(--text-tertiary);
+  color: #909399;
 }
 
 .breadcrumb-item.is-current .breadcrumb-icon {
@@ -338,7 +338,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   margin: 0 var(--space-xs);
-  color: var(--text-tertiary);
+  color: #909399;
   opacity: 0.6;
   transition: opacity var(--transition-base);
 }
@@ -363,7 +363,7 @@ onMounted(() => {
 }
 
 .user-info:hover {
-  background: rgba(99, 102, 241, 0.05);
+  background: var(--bg-tertiary);
 }
 
 .user-avatar {
@@ -379,7 +379,7 @@ onMounted(() => {
 
 .username {
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
   font-size: var(--text-sm);
 }
 
@@ -453,7 +453,7 @@ onMounted(() => {
 }
 
 .el-dropdown-menu .el-dropdown-menu__item:hover {
-  background: rgba(99, 102, 241, 0.05);
+  background: var(--bg-tertiary);
   color: var(--primary-color);
   transform: translateX(2px);
 }
@@ -540,7 +540,7 @@ onMounted(() => {
   }
 
   .breadcrumb-link:hover {
-    background: rgba(99, 102, 241, 0.12);
+    background: var(--bg-tertiary);
   }
 }
 

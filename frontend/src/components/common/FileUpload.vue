@@ -486,7 +486,7 @@ watch(fileList, (newList) => {
   text-align: center;
   cursor: pointer;
   transition: all 0.3s ease;
-  background-color: #fafafa;
+  background-color: #f5f7fa;
   min-height: 200px;
   display: flex;
   align-items: center;
@@ -496,12 +496,12 @@ watch(fileList, (newList) => {
 
 .upload-area:hover {
   border-color: #409eff;
-  background-color: #f0f9ff;
+  background-color: #f5f7fa;
 }
 
 .upload-area.is-dragover {
   border-color: #409eff;
-  background-color: #f0f9ff;
+  background-color: #f5f7fa;
   transform: scale(1.02);
 }
 

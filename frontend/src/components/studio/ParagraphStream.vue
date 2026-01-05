@@ -166,7 +166,7 @@ const handleConfirmCreate = () => {
   flex: 1;
   display: flex;
   flex-direction: column;
-  background: var(--bg-primary);
+  background: #ffffff;
   overflow: hidden;
 }
 
@@ -175,13 +175,13 @@ const handleConfirmCreate = () => {
   justify-content: space-between;
   align-items: center;
   padding: var(--space-md) var(--space-lg);
-  border-bottom: 1px solid var(--border-primary);
+  border-bottom: 1px solid #e4e7ed;
 }
 
 .stream-header h3 {
   font-size: var(--text-base);
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
   margin: 0;
 }
 
@@ -200,19 +200,19 @@ const handleConfirmCreate = () => {
   margin-bottom: var(--space-lg);
   padding: var(--space-md);
   background: var(--bg-secondary);
-  border: 2px solid var(--border-primary);
+  border: 2px solid #dcdfe6;
   border-radius: var(--radius-lg);
   cursor: pointer;
   transition: all var(--transition-fast);
 }
 
 .paragraph-block:hover {
-  border-color: var(--primary-color);
+  border-color: #409eff;
   box-shadow: var(--shadow-sm);
 }
 
 .paragraph-block.is-selected {
-  border-color: var(--primary-color);
+  border-color: #409eff;
   box-shadow: var(--shadow-md);
 }
 
@@ -231,7 +231,7 @@ const handleConfirmCreate = () => {
   align-items: center;
   margin-bottom: var(--space-md);
   padding-bottom: var(--space-sm);
-  border-bottom: 1px solid var(--border-primary);
+  border-bottom: 1px solid #e4e7ed;
 }
 
 .paragraph-index {
@@ -247,7 +247,7 @@ const handleConfirmCreate = () => {
 .content-display {
   font-size: var(--text-base);
   line-height: 1.8;
-  color: var(--text-primary);
+  color: #303133;
   white-space: pre-wrap;
   word-break: break-word;
 }

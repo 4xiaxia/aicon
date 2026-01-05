@@ -212,19 +212,19 @@ const handleLoadMore = () => {
   display: flex;
   flex-direction: column;
   background: var(--bg-secondary);
-  border-right: 1px solid var(--border-primary);
+  border-right: 1px solid #e4e7ed;
   overflow: hidden;
 }
 
 .nav-header {
   padding: var(--space-md);
-  border-bottom: 1px solid var(--border-primary);
+  border-bottom: 1px solid #e4e7ed;
 }
 
 .nav-header h3 {
   font-size: var(--text-base);
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
   margin: 0 0 var(--space-sm) 0;
 }
 
@@ -279,8 +279,8 @@ const handleLoadMore = () => {
 }
 
 .chapter-item:hover {
-  background: var(--bg-primary);
-  border-color: var(--border-primary);
+  background: #ffffff;
+  border-color: #e4e7ed;
 }
 
 .chapter-item:hover .chapter-actions {
@@ -290,7 +290,7 @@ const handleLoadMore = () => {
 .chapter-item.is-selected {
   background: var(--primary-color);
   color: white;
-  border-color: var(--primary-color);
+  border-color: #409eff;
 }
 
 .chapter-item.is-selected .chapter-title,
@@ -305,11 +305,11 @@ const handleLoadMore = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg-primary);
+  background: #ffffff;
   border-radius: var(--radius-md);
   font-weight: 600;
   font-size: var(--text-sm);
-  color: var(--text-primary);
+  color: #303133;
 }
 
 .chapter-item.is-selected .chapter-number {
@@ -325,7 +325,7 @@ const handleLoadMore = () => {
 .chapter-title {
   font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--text-primary);
+  color: #303133;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -363,7 +363,7 @@ const handleLoadMore = () => {
 }
 
 .action-icon:hover {
-  background: var(--bg-primary);
+  background: #ffffff;
   color: var(--primary-color);
 }
 

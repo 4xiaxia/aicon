@@ -877,7 +877,7 @@ const handleDelete = async (transition) => {
   border-radius: 8px;
   padding: 16px;
   transition: all 0.3s;
-  background: white;
+  background: #ffffff;
 }
 
 .transition-card:hover {

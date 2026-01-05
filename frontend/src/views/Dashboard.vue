@@ -424,7 +424,7 @@ onMounted(() => {
   gap: var(--space-sm);
   font-size: var(--text-xl);
   font-weight: 700;
-  color: var(--text-primary);
+  color: #303133;
   margin: 0;
 }
 
@@ -456,7 +456,7 @@ onMounted(() => {
 .quick-actions .section-header h2 {
   font-size: var(--text-2xl);
   font-weight: 700;
-  color: var(--text-primary);
+  color: #303133;
   margin: 0 0 var(--space-sm) 0;
 }
 
@@ -491,7 +491,7 @@ onMounted(() => {
 .quick-action:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
-  border-color: var(--primary-color);
+  border-color: #409eff;
 }
 
 .quick-action:hover .action-arrow {
@@ -549,7 +549,7 @@ onMounted(() => {
   font-size: var(--text-xl);
   font-weight: 700;
   margin: 0 0 var(--space-xs) 0;
-  color: var(--text-primary);
+  color: #303133;
   position: relative;
   z-index: 2;
 }
@@ -562,7 +562,7 @@ onMounted(() => {
   font-size: var(--text-lg);
   font-weight: 600;
   margin: 0 0 var(--space-xs) 0;
-  color: var(--text-primary);
+  color: #303133;
   position: relative;
   z-index: 2;
 }
@@ -680,7 +680,7 @@ onMounted(() => {
 .mini-stat-number {
   font-size: var(--text-xl);
   font-weight: 700;
-  color: var(--text-primary);
+  color: #303133;
   line-height: 1;
 }
 
@@ -708,7 +708,7 @@ onMounted(() => {
   gap: var(--space-sm);
   font-size: var(--text-lg);
   font-weight: 700;
-  color: var(--text-primary);
+  color: #303133;
   margin: 0;
 }
 
@@ -734,7 +734,7 @@ onMounted(() => {
 .empty-projects .el-icon,
 .empty-queue .el-icon,
 .empty-activity .el-icon {
-  color: var(--text-tertiary);
+  color: #909399;
   opacity: 0.6;
   margin-bottom: var(--space-md);
 }
@@ -763,7 +763,7 @@ onMounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: var(--space-md);
-  background: var(--bg-primary);
+  background: #ffffff;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-primary);
   cursor: pointer;
@@ -771,7 +771,7 @@ onMounted(() => {
 }
 
 .project-item:hover {
-  border-color: var(--primary-color);
+  border-color: #409eff;
   box-shadow: var(--shadow-sm);
   transform: translateX(4px);
 }
@@ -779,7 +779,7 @@ onMounted(() => {
 .project-info h4 {
   font-size: var(--text-base);
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
   margin: 0 0 var(--space-xs) 0;
 }
 
@@ -798,7 +798,7 @@ onMounted(() => {
 
 .project-time {
   font-size: var(--text-xs);
-  color: var(--text-tertiary);
+  color: #909399;
 }
 
 /* 任务列表项 */
@@ -810,7 +810,7 @@ onMounted(() => {
 
 .task-item {
   padding: var(--space-md);
-  background: var(--bg-primary);
+  background: #ffffff;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-primary);
 }
@@ -821,7 +821,7 @@ onMounted(() => {
   gap: var(--space-sm);
   margin-bottom: var(--space-sm);
   font-size: var(--text-sm);
-  color: var(--text-primary);
+  color: #303133;
 }
 
 .task-progress {
@@ -840,14 +840,14 @@ onMounted(() => {
   align-items: flex-start;
   gap: var(--space-md);
   padding: var(--space-md);
-  background: var(--bg-primary);
+  background: #ffffff;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-primary);
   transition: all var(--transition-base);
 }
 
 .activity-item:hover {
-  border-color: var(--primary-color);
+  border-color: #409eff;
   box-shadow: var(--shadow-sm);
 }
 
@@ -869,13 +869,13 @@ onMounted(() => {
 
 .activity-desc {
   font-size: var(--text-sm);
-  color: var(--text-primary);
+  color: #303133;
   margin: 0 0 var(--space-xs) 0;
 }
 
 .activity-time {
   font-size: var(--text-xs);
-  color: var(--text-tertiary);
+  color: #909399;
 }
 
 /* 响应式设计 */

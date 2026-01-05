@@ -78,8 +78,8 @@
                 :class="{ active: formData.type === 'picture_narrative' }"
                 @click="formData.type = 'picture_narrative'"
               >
-                <div class="type-img">
-                  <img src="@/assets/images/picture_narrative_type.png" alt="解说视频">
+                <div class="type-img type-icon">
+                  <el-icon :size="48"><Picture /></el-icon>
                 </div>
                 <div class="type-info">
                   <div class="type-title">解说视频</div>
@@ -94,8 +94,8 @@
                 :class="{ active: formData.type === 'ai_movie' }"
                 @click="formData.type = 'ai_movie'"
               >
-                <div class="type-img">
-                  <img src="@/assets/images/ai_movie_type.png" alt="AI电影">
+                <div class="type-img type-icon">
+                  <el-icon :size="48"><VideoCamera /></el-icon>
                 </div>
                 <div class="type-info">
                   <div class="type-title">AI 电影</div>
@@ -168,8 +168,8 @@
               :class="{ active: textFormData.type === 'picture_narrative' }"
               @click="textFormData.type = 'picture_narrative'"
             >
-              <div class="type-img">
-                <img src="@/assets/images/picture_narrative_type.png" alt="解说视频">
+              <div class="type-img type-icon">
+                <el-icon :size="48"><Picture /></el-icon>
               </div>
               <div class="type-info">
                 <div class="type-title">解说视频</div>
@@ -184,8 +184,8 @@
               :class="{ active: textFormData.type === 'ai_movie' }"
               @click="textFormData.type = 'ai_movie'"
             >
-              <div class="type-img">
-                <img src="@/assets/images/ai_movie_type.png" alt="AI电影">
+              <div class="type-img type-icon">
+                <el-icon :size="48"><VideoCamera /></el-icon>
               </div>
               <div class="type-info">
                 <div class="type-title">AI 电影</div>
@@ -261,7 +261,7 @@
 <script setup>
 import { ref, reactive, computed, watch } from 'vue'
 import { ElMessage } from 'element-plus'
-import { UploadFilled, Document, Delete, Loading, Check, VideoCamera, Collection } from '@element-plus/icons-vue'
+import { UploadFilled, Document, Delete, Loading, Check, VideoCamera, Collection, Picture } from '@element-plus/icons-vue'
 import { fileService } from '@/services/upload'
 import { projectsService } from '@/services/projects'
 
@@ -592,7 +592,7 @@ defineExpose({
 .selection-label {
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
   margin-bottom: var(--space-sm);
 }
 
@@ -606,8 +606,8 @@ defineExpose({
   position: relative;
   display: flex;
   flex-direction: column;
-  background: var(--bg-primary);
-  border: 2px solid var(--border-primary);
+  background: #ffffff;
+  border: 2px solid #dcdfe6;
   border-radius: var(--radius-lg);
   overflow: hidden;
   cursor: pointer;
@@ -615,13 +615,13 @@ defineExpose({
 }
 
 .type-card:hover {
-  border-color: var(--primary-color);
+  border-color: #409eff;
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
 
 .type-card.active {
-  border-color: var(--primary-color);
+  border-color: #409eff;
   background: rgba(99, 102, 241, 0.05);
 }
 
@@ -630,6 +630,25 @@ defineExpose({
   height: 100px;
   overflow: hidden;
   background: var(--bg-secondary);
+}
+
+.type-img.type-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary-lighter) 0%, var(--bg-secondary) 100%);
+  color: var(--primary-color);
+  transition: all 0.3s ease;
+}
+
+.type-card:hover .type-img.type-icon {
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-lighter) 100%);
+  color: var(--primary-dark);
+}
+
+.type-card.active .type-img.type-icon {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  color: white;
 }
 
 .type-img img {
@@ -649,7 +668,7 @@ defineExpose({
 
 .type-title {
   font-weight: 700;
-  color: var(--text-primary);
+  color: #303133;
   font-size: var(--text-base);
   margin-bottom: 2px;
 }
@@ -715,7 +734,7 @@ defineExpose({
 }
 
 .upload-dragger :deep(.el-upload-dragger:hover) {
-  border-color: var(--primary-color);
+  border-color: #409eff;
   background: rgba(99, 102, 241, 0.05);
 }
 
@@ -756,7 +775,7 @@ defineExpose({
   margin: 0 0 var(--space-sm) 0;
   font-size: var(--text-lg);
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
 }
 
 .upload-text p,
@@ -768,7 +787,7 @@ defineExpose({
 
 .upload-hint {
   font-size: var(--text-xs) !important;
-  color: var(--text-tertiary) !important;
+  color: #909399 !important;
   margin-top: var(--space-sm) !important;
 }
 
@@ -799,7 +818,7 @@ defineExpose({
 }
 
 .file-card:hover {
-  border-color: var(--primary-color);
+  border-color: #409eff;
   background: rgba(99, 102, 241, 0.05);
 }
 
@@ -822,7 +841,7 @@ defineExpose({
 
 .file-name {
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
   margin-bottom: 2px;
   word-break: break-all;
 }

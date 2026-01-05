@@ -315,7 +315,7 @@ onMounted(() => {
   font-size: 24px;
   font-weight: 600;
   margin-bottom: 8px;
-  color: var(--text-primary);
+  color: #303133;
   letter-spacing: -0.5px;
 }
 
@@ -405,7 +405,7 @@ onMounted(() => {
 
 .upload-tip {
   font-size: 12px;
-  color: var(--text-tertiary);
+  color: #909399;
   text-align: center;
   margin: 0;
   line-height: 1.5;
@@ -419,7 +419,7 @@ onMounted(() => {
 
 :deep(.el-form-item__label) {
   font-weight: 500;
-  color: var(--text-primary);
+  color: #303133;
 }
 
 :deep(.el-input__wrapper) {

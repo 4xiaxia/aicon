@@ -182,7 +182,7 @@ const handlePreview = (type) => {
 }
 
 .sentence-card:hover {
-  border-color: var(--primary-color);
+  border-color: #409eff;
   box-shadow: var(--shadow-md);
   transform: translateY(-2px);
 }
@@ -194,7 +194,7 @@ const handlePreview = (type) => {
   align-items: center;
   padding: var(--space-md) var(--space-lg);
   background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-primary);
+  border-bottom: 1px solid #e4e7ed;
 }
 
 .card-index {
@@ -227,7 +227,7 @@ const handlePreview = (type) => {
 
 /* 下拉菜单样式 */
 .el-dropdown-link {
-  color: var(--text-tertiary);
+  color: #909399;
   cursor: pointer;
   padding: 4px;
   border-radius: var(--radius-base);
@@ -249,7 +249,7 @@ const handlePreview = (type) => {
 }
 
 .sentence-text {
-  color: var(--text-primary);
+  color: #303133;
   font-size: var(--text-base);
   line-height: var(--leading-relaxed);
   margin: 0;
@@ -261,7 +261,7 @@ const handlePreview = (type) => {
   display: flex;
   justify-content: space-around;
   padding: var(--space-sm) var(--space-lg);
-  background: var(--bg-primary);
+  background: #ffffff;
   border-top: 1px solid var(--border-primary);
 }
 
@@ -269,7 +269,7 @@ const handlePreview = (type) => {
   flex: 1;
   height: 40px;
   font-size: 18px;
-  color: var(--text-tertiary);
+  color: #909399;
   border-radius: var(--radius-base);
   transition: all var(--transition-fast);
 }

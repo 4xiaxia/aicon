@@ -309,7 +309,7 @@ const getActionText = (action) => {
 
 .inspector-header {
   padding: var(--space-md);
-  border-bottom: 1px solid var(--border-primary);
+  border-bottom: 1px solid #e4e7ed;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -324,7 +324,7 @@ const getActionText = (action) => {
 .inspector-header h3 {
   font-size: var(--text-base);
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
   margin: 0;
 }
 
@@ -345,7 +345,7 @@ const getActionText = (action) => {
 .info-section {
   margin-bottom: var(--space-lg);
   padding: var(--space-md);
-  background: var(--bg-primary);
+  background: #ffffff;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-primary);
 }
@@ -360,7 +360,7 @@ const getActionText = (action) => {
 .info-section h4 {
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
   margin: 0;
 }
 
@@ -387,7 +387,7 @@ const getActionText = (action) => {
   font-size: var(--text-sm);
   font-weight: 600;
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
 }
 
 .paragraph-preview {
@@ -405,7 +405,7 @@ const getActionText = (action) => {
 
 .paragraph-preview p {
   font-size: var(--text-sm);
-  color: var(--text-primary);
+  color: #303133;
   line-height: 1.6;
   margin: 0;
   background: var(--bg-secondary);
@@ -441,7 +441,7 @@ const getActionText = (action) => {
 
 .sentence-index {
   font-size: var(--text-xs);
-  color: var(--text-tertiary);
+  color: #909399;
   min-width: 20px;
   padding-top: 2px;
 }
@@ -449,7 +449,7 @@ const getActionText = (action) => {
 .sentence-content {
   flex: 1;
   font-size: var(--text-sm);
-  color: var(--text-primary);
+  color: #303133;
   line-height: 1.5;
 }
 

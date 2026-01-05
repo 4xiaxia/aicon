@@ -89,7 +89,7 @@ const handleMenuSelect = (index) => {
 .page-title {
   font-size: var(--text-3xl);
   font-weight: 700;
-  color: var(--text-primary);
+  color: #303133;
   margin: 0 0 var(--space-sm) 0;
   display: flex;
   align-items: center;
@@ -114,7 +114,7 @@ const handleMenuSelect = (index) => {
 }
 
 .settings-menu {
-  background: var(--bg-primary);
+  background: #ffffff;
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--border-primary);
@@ -134,7 +134,7 @@ const handleMenuSelect = (index) => {
 }
 
 :deep(.el-menu-item.is-active) {
-  background-color: var(--primary-lighter);
+  background-color: #ecf5ff;
   color: var(--primary-color);
   font-weight: 600;
 }
@@ -144,7 +144,7 @@ const handleMenuSelect = (index) => {
 }
 
 .settings-panel {
-  background: var(--bg-primary);
+  background: #ffffff;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-primary);
   padding: var(--space-xl);

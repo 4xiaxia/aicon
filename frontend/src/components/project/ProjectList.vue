@@ -167,7 +167,7 @@ defineExpose({
 
 .loading-container {
   padding: var(--space-xl);
-  background: var(--bg-primary);
+  background: #ffffff;
   border-radius: var(--radius-xl);
   border: 1px solid var(--border-primary);
 }
@@ -175,7 +175,7 @@ defineExpose({
 .empty-state {
   padding: var(--space-2xl) var(--space-lg);
   text-align: center;
-  background: var(--bg-primary);
+  background: #ffffff;
   border-radius: var(--radius-xl);
   border: 1px solid var(--border-primary);
   min-height: 400px;
@@ -192,7 +192,7 @@ defineExpose({
 .empty-description h3 {
   font-size: var(--text-lg);
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
   margin: var(--space-md) 0 var(--space-sm) 0;
 }
 
@@ -205,7 +205,7 @@ defineExpose({
 
 .empty-hint {
   font-size: var(--text-sm);
-  color: var(--text-tertiary);
+  color: #909399;
   font-style: italic;
 }
 
@@ -223,7 +223,7 @@ defineExpose({
 
 :deep(.el-pagination) {
   --el-pagination-button-bg-color: var(--bg-primary);
-  --el-pagination-button-color: var(--text-primary);
+  --el-pagination-button-color: #303133;
   --el-pagination-hover-color: var(--primary-color);
   --el-pagination-bg-color: var(--bg-primary);
   --el-pagination-border-radius: var(--radius-lg);
@@ -237,13 +237,13 @@ defineExpose({
 }
 
 :deep(.el-pagination .el-pager li:hover) {
-  border-color: var(--primary-color);
+  border-color: #409eff;
 }
 
 :deep(.el-pagination .el-pager li.is-active) {
   background: var(--primary-color);
   color: white;
-  border-color: var(--primary-color);
+  border-color: #409eff;
 }
 
 /* 按钮组样式 */
@@ -265,12 +265,12 @@ defineExpose({
 :deep(.el-button-group .el-button:last-child) {
   border-top-right-radius: var(--radius-lg);
   border-bottom-right-radius: var(--radius-lg);
-  border-right: 1px solid var(--border-primary);
+  border-right: 1px solid #e4e7ed;
 }
 
 :deep(.el-button-group .el-button--primary) {
   background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
-  border-color: var(--primary-color);
+  border-color: #409eff;
 }
 
 :deep(.el-button-group .el-button) {

@@ -141,7 +141,7 @@ const handleLogin = async () => {
   margin: 0;
   font-size: var(--text-xl);
   font-weight: 700;
-  color: var(--text-primary);
+  color: #303133;
 }
 
 /* 表单内容 */
@@ -155,7 +155,7 @@ const handleLogin = async () => {
 
 .login-form-content :deep(.el-form-item__label) {
   font-weight: 600;
-  color: var(--text-primary);
+  color: #303133;
   margin-bottom: var(--space-xs);
   font-size: var(--text-sm);
 }
@@ -163,7 +163,7 @@ const handleLogin = async () => {
 /* 输入框样式 */
 :deep(.el-input__wrapper) {
   border-radius: var(--radius-lg);
-  border: 2px solid var(--border-primary);
+  border: 2px solid #dcdfe6;
   background: var(--bg-secondary);
   transition: all var(--transition-base);
   box-shadow: var(--shadow-sm);
@@ -175,7 +175,7 @@ const handleLogin = async () => {
 }
 
 :deep(.el-input__wrapper.is-focus) {
-  border-color: var(--primary-color);
+  border-color: #409eff;
   box-shadow: 0 0 0 4px rgba(32, 33, 36, 0.1);
 }
 
@@ -186,7 +186,7 @@ const handleLogin = async () => {
 }
 
 :deep(.el-input__prefix-inner) {
-  color: var(--text-tertiary);
+  color: #909399;
 }
 
 /* 提交按钮项 */
