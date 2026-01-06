@@ -122,10 +122,23 @@ class NovelProjectService:
         return project
 
     async def delete_project(self, project_id: UUID, user_id: UUID) -> bool:
-        """删除项目"""
+        """删除项目及其关联数据"""
         project = await self.get_project(project_id, user_id)
         if not project:
             return False
+        
+        # 删除关联的风格配置（手动处理外键约束）
+        try:
+            from src.models.novel_style import ProjectStyleConfig
+            style_config_query = select(ProjectStyleConfig).where(ProjectStyleConfig.project_id == project_id)
+            result = await self.db.execute(style_config_query)
+            style_configs = result.scalars().all()
+            for config in style_configs:
+                await self.db.delete(config)
+        except Exception as e:
+            logger.warning(f"Error deleting style configs for project {project_id}: {e}")
+        
+        # 删除项目（cascade会处理story_nodes, character_agents等）
         await self.db.delete(project)
         await self.db.commit()
         logger.info(f"Deleted novel project: {project_id}")

@@ -198,6 +198,7 @@ class StoryGraphService:
                     'nodeType': node.node_type.value,
                     'status': node.status.value,
                     'summary': node.content_summary,
+                    'content': node.generated_text or '',
                     'wordCount': node.word_count,
                     'score': node.overall_score,
                     'emotionalBeat': node.emotional_beat,

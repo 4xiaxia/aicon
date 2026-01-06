@@ -195,6 +195,95 @@ async def get_story_node_chain(
     }
 
 
+@router.post("/nodes/{node_id}/generate")
+async def generate_node_content(
+    node_id: UUID,
+    data: CritiqueRequest,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user_required),
+):
+    """AI生成节点内容"""
+    from src.models.novel import NovelProject
+    from src.services.api_key import APIKeyService
+    from src.services.provider.factory import ProviderFactory
+    
+    graph_service = StoryGraphService(db)
+    node = await graph_service.get_node(node_id)
+    if not node:
+        raise HTTPException(status_code=404, detail="Node not found")
+    
+    # 获取项目信息
+    project = await db.get(NovelProject, node.project_id)
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+    
+    # 创建LLM服务
+    if not data.api_key_id:
+        raise HTTPException(status_code=400, detail="API密钥不能为空")
+    
+    try:
+        api_key_service = APIKeyService(db)
+        api_key = await api_key_service.get_api_key_by_id(data.api_key_id, str(current_user.id))
+        llm_provider = ProviderFactory.create(
+            provider=api_key.provider,
+            api_key=api_key.get_api_key(),
+            base_url=api_key.base_url,
+            max_concurrency=5
+        )
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"API密钥无效: {str(e)}")
+    
+    # 构建生成提示
+    prompt = f"""你是一位专业小说作家。请为以下章节生成精彩的内容：
+
+**小说标题**: {project.title}
+**故事梗概**: {project.premise or '暂无'}
+**章节标题**: {node.title}
+**章节简介**: {node.content_summary or '暂无'}
+
+要求：
+1. 内容生动有趣，符合故事风格
+2. 字数约800-1500字
+3. 包含场景描写、人物对话、心理活动
+4. 推动剧情发展
+
+请直接输出章节内容，不需要额外的标题或说明。"""
+
+    try:
+        model = getattr(data, 'model', None) or 'DeepSeek-V3'
+        response = await llm_provider.completions(
+            model=model,
+            messages=[{"role": "user", "content": prompt}],
+        )
+        # 提取内容 - 处理各种响应格式
+        content = ""
+        if hasattr(response, 'choices') and response.choices:
+            # OpenAI 风格响应对象
+            content = response.choices[0].message.content or ""
+        elif isinstance(response, dict):
+            content = response.get("content", "") or response.get("choices", [{}])[0].get("message", {}).get("content", "")
+        else:
+            content = str(response)
+        
+        # 清理内容（移除可能的标题标记）
+        if content.startswith("**章节内容**："):
+            content = content[len("**章节内容**："):].strip()
+        
+        # 更新节点内容
+        node.generated_text = content
+        node.word_count = len(content)
+        node.status = 'draft'
+        await db.commit()
+        
+        return {
+            "success": True,
+            "content": content,
+            "word_count": len(content)
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"生成失败: {str(e)}")
+
+
 @router.post("/nodes/{node_id}/critique", response_model=CritiqueResultResponse)
 async def critique_story_node(
     node_id: UUID,

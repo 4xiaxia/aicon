@@ -191,6 +191,7 @@ defineProps({
   width: 100%;
   overflow: hidden;
   position: relative;
+  z-index: 10;
 }
 
 /* 底部样式 - 简化空间占用 */

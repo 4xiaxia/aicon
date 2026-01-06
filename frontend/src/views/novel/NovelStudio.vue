@@ -1,221 +1,318 @@
 <template>
-  <div class="novel-studio" v-loading="loading">
-    <!-- 顶部工具栏 -->
-    <div class="studio-header">
-      <div class="header-left">
-        <el-button text @click="goBack">
+  <div class="novel-studio-layout">
+    <!-- 左侧边栏：章节大纲 -->
+    <aside class="sidebar-left">
+      <div class="sidebar-header">
+        <el-button text @click="goBack" class="back-btn">
           <el-icon><ArrowLeft /></el-icon>
         </el-button>
-        <div class="project-info">
-          <h2>{{ project?.title || '加载中...' }}</h2>
-          <el-tag :type="novelUtils.getStatusType(project?.status)" size="small">
-            {{ novelUtils.getStatusText(project?.status) }}
-          </el-tag>
+        <h3>{{ project?.title || '小说工作室' }}</h3>
+      </div>
+      
+      <!-- 项目状态 -->
+      <div class="project-stats" v-if="project">
+        <div class="stat-item">
+          <span class="stat-value">{{ formatWordCount(totalWords) }}</span>
+          <span class="stat-label">总字数</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">{{ chapters.length }}</span>
+          <span class="stat-label">章节</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">{{ characters.length }}</span>
+          <span class="stat-label">角色</span>
         </div>
       </div>
       
-      <div class="header-center">
-        <el-button-group>
-          <el-button :type="activeTab === 'graph'" @click="activeTab = 'graph'">
-            <el-icon><Share /></el-icon> 故事流
-          </el-button>
-          <el-button :type="activeTab === 'characters'" @click="activeTab = 'characters'">
-            <el-icon><User /></el-icon> 角色
-          </el-button>
-          <el-button :type="activeTab === 'settings'" @click="activeTab = 'settings'">
-            <el-icon><Setting /></el-icon> 设置
-          </el-button>
-        </el-button-group>
-      </div>
-
-      <div class="header-right">
-        <el-button @click="showSnowflakeDialog = true" type="success">
-          <el-icon><MagicStick /></el-icon> AI扩展
-        </el-button>
-        <el-button @click="exportToStudio" type="primary">
-          <el-icon><VideoCamera /></el-icon> 导出影视
-        </el-button>
-      </div>
-    </div>
-
-    <!-- 进度条 -->
-    <div class="progress-section" v-if="project">
-      <div class="progress-info">
-        <span>{{ novelUtils.formatWordCount(project.total_words) }} / {{ novelUtils.formatWordCount(project.target_word_count) }}</span>
-        <span>{{ Math.round((project.total_words / project.target_word_count) * 100) }}%</span>
-      </div>
-      <el-progress 
-        :percentage="Math.min(100, (project.total_words / project.target_word_count) * 100)" 
-        :stroke-width="8"
-        :show-text="false"
-      />
-    </div>
-
-    <!-- 主内容区 -->
-    <div class="studio-content">
-      <!-- 故事流编辑器 -->
-      <div v-show="activeTab === 'graph'" class="graph-container">
-        <div class="graph-toolbar">
-          <el-button size="small" @click="addNode('chapter')">
-            <el-icon><Plus /></el-icon> 添加章节
-          </el-button>
-          <el-button size="small" @click="addNode('scene')">
-            <el-icon><Plus /></el-icon> 添加场景
-          </el-button>
-          <el-button size="small" @click="createStructure">
-            <el-icon><Grid /></el-icon> 生成结构
-          </el-button>
-          <el-divider direction="vertical" />
-          <el-button size="small" @click="fitView">
-            <el-icon><FullScreen /></el-icon> 适应视图
-          </el-button>
-          <el-button size="small" @click="savePositions">
-            <el-icon><Check /></el-icon> 保存布局
+      <el-divider />
+      
+      <!-- 章节列表 -->
+      <div class="chapter-list">
+        <div class="chapter-list-header">
+          <span>章节大纲</span>
+          <el-button text size="small" @click="showOutlineDialog = true">
+            <el-icon><Plus /></el-icon>
           </el-button>
         </div>
-
-        <div class="flow-wrapper" ref="flowWrapper">
-          <!-- 空状态提示 -->
-          <div v-if="nodes.length === 0 && !loading" class="empty-canvas">
-            <el-empty description="故事画布为空">
-              <template #image>
-                <el-icon :size="64" color="#909399"><Share /></el-icon>
-              </template>
-              <div class="empty-actions">
-                <el-button type="primary" @click="addNode('chapter')">
-                  <el-icon><Plus /></el-icon> 添加第一个章节
-                </el-button>
-                <el-button @click="showSnowflakeDialog = true">
-                  <el-icon><MagicStick /></el-icon> AI智能生成
-                </el-button>
-              </div>
-            </el-empty>
-          </div>
-
-          <VueFlow
-            v-else
-            v-model:nodes="nodes"
-            v-model:edges="edges"
-            :default-viewport="{ zoom: 0.8 }"
-            :min-zoom="0.2"
-            :max-zoom="2"
-            fit-view-on-init
-            @node-click="onNodeClick"
-            @edge-click="onEdgeClick"
-            @nodes-change="onNodesChange"
-            @connect="onConnect"
-          >
-            <Background />
-            <Controls />
-            <MiniMap />
-
-            <!-- 自定义节点 -->
-            <template #node-default="{ data }">
-              <div class="story-node" :class="[data.nodeType, data.status]">
-                <div class="node-header">
-                  <span class="node-type">{{ getNodeTypeText(data.nodeType) }}</span>
-                  <el-tag :type="novelUtils.getNodeStatusType(data.status)" size="small">
-                    {{ novelUtils.getNodeStatusText(data.status) }}
-                  </el-tag>
-                </div>
-                <div class="node-title">{{ data.label }}</div>
-                <div class="node-summary" v-if="data.summary">{{ data.summary }}</div>
-                <div class="node-footer">
-                  <span v-if="data.wordCount">{{ data.wordCount }}字</span>
-                  <span v-if="data.score">⭐{{ data.score.toFixed(1) }}</span>
-                </div>
-              </div>
-            </template>
-          </VueFlow>
-        </div>
-      </div>
-
-      <!-- 角色管理 -->
-      <div v-show="activeTab === 'characters'" class="characters-container">
-        <CharacterPanel 
-          :project-id="projectId" 
-          @character-select="onCharacterSelect"
-        />
-      </div>
-
-      <!-- 项目设置 -->
-      <div v-show="activeTab === 'settings'" class="settings-container">
-        <el-form :model="projectForm" label-width="120px" style="max-width: 600px">
-          <el-form-item label="小说标题">
-            <el-input v-model="projectForm.title" />
-          </el-form-item>
-          <el-form-item label="一句话梗概">
-            <el-input v-model="projectForm.premise" type="textarea" :rows="3" />
-          </el-form-item>
-          <el-form-item label="故事简介">
-            <el-input v-model="projectForm.logline" type="textarea" :rows="4" />
-          </el-form-item>
-          <el-form-item label="类型">
-            <el-select v-model="projectForm.genre">
-              <el-option label="玄幻" value="玄幻" />
-              <el-option label="科幻" value="科幻" />
-              <el-option label="都市" value="都市" />
-              <el-option label="仙侠" value="仙侠" />
-              <el-option label="历史" value="历史" />
-              <el-option label="悬疑" value="悬疑" />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="目标字数">
-            <el-input-number v-model="projectForm.target_word_count" :min="10000" :step="10000" />
-          </el-form-item>
-          <el-form-item>
-            <el-button type="primary" @click="saveProject">保存设置</el-button>
-          </el-form-item>
-        </el-form>
-      </div>
-    </div>
-
-    <!-- 节点编辑侧边栏 -->
-    <el-drawer v-model="showNodeDrawer" :title="selectedNode?.data?.label" size="500px">
-      <NodeEditor
-        v-if="selectedNode"
-        :node="selectedNode"
-        @update="onNodeUpdate"
-        @critique="onNodeCritique"
-        @close="showNodeDrawer = false"
-      />
-    </el-drawer>
-
-    <!-- 雪花算法扩展对话框 -->
-    <el-dialog v-model="showSnowflakeDialog" title="AI智能扩展" width="500px">
-      <div class="snowflake-dialog">
-        <p>使用雪花算法，AI将从你的一句话梗概自动扩展出完整的故事大纲。</p>
         
-        <el-form label-width="100px">
-          <el-form-item label="AI密钥" required>
-            <el-select v-model="snowflakeForm.api_key_id" placeholder="选择API密钥" style="width: 100%">
-              <el-option
-                v-for="key in apiKeys"
-                :key="key.id"
-                :label="`${key.name} (${key.provider})`"
-                :value="key.id"
-              />
-            </el-select>
-            <div class="form-tip" v-if="apiKeys.length === 0">
-              暂无可用密钥，请先在 <router-link to="/api-keys">API密钥</router-link> 页面添加
+        <div v-if="chapters.length === 0" class="empty-chapters">
+          <el-empty description="暂无章节" :image-size="60">
+            <el-button type="primary" size="small" @click="handleGenerateOutline">
+              <el-icon><MagicStick /></el-icon> AI生成大纲
+            </el-button>
+          </el-empty>
+        </div>
+        
+        <el-scrollbar v-else height="calc(100vh - 320px)">
+          <div 
+            v-for="chapter in chapters" 
+            :key="chapter.id"
+            class="chapter-item"
+            :class="{ active: selectedChapterId === chapter.id }"
+            @click="selectChapter(chapter.id)"
+          >
+            <div class="chapter-title">
+              <el-icon v-if="chapter.status === 'completed'" color="#67c23a"><Check /></el-icon>
+              <el-icon v-else-if="chapter.status === 'writing'" color="#e6a23c"><Edit /></el-icon>
+              <el-icon v-else color="#909399"><Document /></el-icon>
+              <span>{{ chapter.title }}</span>
             </div>
-          </el-form-item>
-          <el-form-item label="扩展级别">
-            <el-radio-group v-model="snowflakeForm.target_level">
-              <el-radio value="premise">仅扩展梗概</el-radio>
-              <el-radio value="chapter">生成章节大纲</el-radio>
-              <el-radio value="scene">生成场景细节</el-radio>
-            </el-radio-group>
-          </el-form-item>
-          <el-form-item label="章节数量" v-if="snowflakeForm.target_level !== 'premise'">
-            <el-slider v-model="snowflakeForm.chapter_count" :min="5" :max="100" show-input />
-          </el-form-item>
-        </el-form>
+            <div class="chapter-meta">
+              <span>{{ chapter.wordCount || 0 }}字</span>
+            </div>
+          </div>
+        </el-scrollbar>
       </div>
+      
+      <!-- 角色快捷入口 -->
+      <div class="character-quick">
+        <div class="section-header" @click="showCharacterPanel = !showCharacterPanel">
+          <span><el-icon><User /></el-icon> 角色 ({{ characters.length }})</span>
+          <el-icon><ArrowDown v-if="!showCharacterPanel" /><ArrowUp v-else /></el-icon>
+        </div>
+        <el-collapse-transition>
+          <div v-show="showCharacterPanel" class="character-list">
+            <div 
+              v-for="char in characters.slice(0, 5)" 
+              :key="char.id" 
+              class="character-tag"
+            >
+              {{ char.name }}
+            </div>
+            <el-button v-if="characters.length > 5" text size="small">
+              查看全部 {{ characters.length }} 个角色
+            </el-button>
+          </div>
+        </el-collapse-transition>
+      </div>
+    </aside>
+
+    <!-- 中间主内容区：阅读/写作 -->
+    <main class="main-content">
+      <!-- 顶部工具栏 -->
+      <div class="content-toolbar">
+        <div class="toolbar-left">
+          <el-button-group>
+            <el-button :type="viewMode === 'read' ? 'primary' : 'default'" @click="viewMode = 'read'">
+              <el-icon><Reading /></el-icon> 阅读
+            </el-button>
+            <el-button :type="viewMode === 'write' ? 'primary' : 'default'" @click="viewMode = 'write'">
+              <el-icon><Edit /></el-icon> 编辑
+            </el-button>
+          </el-button-group>
+        </div>
+        <div class="toolbar-center">
+          <span v-if="selectedChapter" class="current-chapter">
+            {{ selectedChapter.title }}
+          </span>
+        </div>
+        <div class="toolbar-right">
+          <el-button @click="handleSave" :loading="saving" :disabled="!hasChanges">
+            <el-icon><Folder /></el-icon> 保存
+          </el-button>
+          <el-button type="success" @click="handleContinueWrite" :loading="isGenerating">
+            <el-icon><MagicStick /></el-icon> AI续写
+          </el-button>
+        </div>
+      </div>
+      
+      <!-- 内容区域 -->
+      <div class="content-area" v-loading="isGenerating" element-loading-text="AI创作中...">
+        <template v-if="selectedChapter">
+          <!-- 阅读模式 -->
+          <div v-if="viewMode === 'read'" class="read-view" @mouseup="handleTextSelection">
+            <article class="novel-content" ref="contentRef">
+              <h1>{{ selectedChapter.title }}</h1>
+              <div class="chapter-summary" v-if="selectedChapter.summary">
+                <el-alert type="info" :closable="false">
+                  <strong>本章简介：</strong>{{ selectedChapter.summary }}
+                </el-alert>
+              </div>
+              <div class="chapter-text" v-html="formatContent(currentContent)"></div>
+              <div v-if="!currentContent" class="empty-content">
+                <el-empty description="本章暂无内容">
+                  <el-button type="primary" @click="handleGenerateChapter">
+                    <el-icon><MagicStick /></el-icon> AI生成本章
+                  </el-button>
+                </el-empty>
+              </div>
+            </article>
+          </div>
+          
+          <!-- 文本选中快捷操作弹窗 -->
+          <Teleport to="body">
+            <div 
+              v-if="showSelectionPopup && selectedText" 
+              class="selection-popup"
+              :style="{ top: popupPosition.y + 'px', left: popupPosition.x + 'px' }"
+            >
+              <div class="popup-actions">
+                <el-button size="small" @click="handleSelectionAction('chat')">
+                  <el-icon><ChatDotRound /></el-icon> 发送到AI
+                </el-button>
+                <el-button size="small" @click="handleSelectionAction('continue')">
+                  <el-icon><Right /></el-icon> 从此续写
+                </el-button>
+                <el-button size="small" @click="handleSelectionAction('optimize')">
+                  <el-icon><MagicStick /></el-icon> 优化润色
+                </el-button>
+                <el-button size="small" @click="handleSelectionAction('explain')">
+                  <el-icon><QuestionFilled /></el-icon> 解释分析
+                </el-button>
+              </div>
+            </div>
+          </Teleport>
+          
+          <!-- 编辑模式 -->
+          <div v-else class="write-view">
+            <el-input
+              v-model="currentContent"
+              type="textarea"
+              :autosize="{ minRows: 20 }"
+              placeholder="开始创作你的故事..."
+              class="content-editor"
+              @input="handleContentChange"
+            />
+            <div class="editor-stats">
+              <span>字数：{{ currentContent.length }}</span>
+              <span v-if="hasChanges" class="unsaved">未保存</span>
+            </div>
+          </div>
+        </template>
+        
+        <!-- 未选择章节 -->
+        <div v-else class="no-selection">
+          <el-empty description="请从左侧选择章节，或生成新大纲">
+            <el-button type="primary" @click="handleGenerateOutline">
+              <el-icon><MagicStick /></el-icon> AI生成故事大纲
+            </el-button>
+          </el-empty>
+        </div>
+      </div>
+    </main>
+
+    <!-- 右侧边栏：AI助手 & 风格配置 -->
+    <aside class="sidebar-right">
+      <el-tabs v-model="rightPanelTab" class="right-panel-tabs">
+        <el-tab-pane label="AI助手" name="assistant">
+          <div class="ai-assistant">
+            <div class="ai-config">
+              <el-select v-model="selectedApiKeyId" placeholder="选择API密钥" size="small" @change="handleApiKeyChange">
+                <el-option v-for="key in apiKeys" :key="key.id" :label="key.name" :value="key.id" />
+              </el-select>
+              <el-select v-model="selectedModel" placeholder="选择模型" size="small" filterable :loading="loadingModels">
+                <el-option v-for="model in models" :key="model" :label="model" :value="model" />
+              </el-select>
+            </div>
+            
+            <!-- 快捷操作 -->
+        <div class="quick-actions">
+          <el-button size="small" @click="sendQuickChat('帮我分析当前剧情')">
+            <el-icon><TrendCharts /></el-icon> 剧情分析
+          </el-button>
+          <el-button size="small" @click="sendQuickChat('给我一些创作建议')">
+            <el-icon><Sunny /></el-icon> 创作建议
+          </el-button>
+          <el-button size="small" @click="sendQuickChat('检查角色一致性')">
+            <el-icon><User /></el-icon> 角色检查
+          </el-button>
+        </div>
+        
+        <!-- 对话历史 -->
+        <div class="chat-history" ref="chatHistoryRef">
+          <el-scrollbar height="calc(100vh - 400px)">
+            <div v-if="chatHistory.length === 0" class="chat-empty">
+              <p>👋 你好！我是你的AI创作助手</p>
+              <p>我可以帮你：</p>
+              <ul>
+                <li>📝 生成故事大纲和章节</li>
+                <li>👥 设计和管理角色</li>
+                <li>✨ 续写和优化内容</li>
+                <li>🔍 分析剧情和建议</li>
+              </ul>
+            </div>
+            <div v-for="(msg, idx) in chatHistory" :key="idx" class="chat-message" :class="msg.role">
+              <div class="message-avatar">
+                <el-icon v-if="msg.role === 'user'"><UserFilled /></el-icon>
+                <el-icon v-else><ChatDotRound /></el-icon>
+              </div>
+              <div class="message-content">
+                <div class="message-text" v-html="formatMarkdown(msg.content)"></div>
+                <div class="message-time">{{ formatTime(msg.timestamp) }}</div>
+              </div>
+            </div>
+            <div v-if="isChatting" class="chat-message assistant typing">
+              <div class="message-avatar"><el-icon><ChatDotRound /></el-icon></div>
+              <div class="message-content">
+                <div class="typing-indicator">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+          </el-scrollbar>
+        </div>
+        
+        <!-- 输入框 -->
+        <div class="chat-input">
+          <el-input
+            v-model="chatInput"
+            type="textarea"
+            :rows="2"
+            placeholder="输入问题或指令..."
+            @keydown.enter.ctrl="handleSendChat"
+          />
+          <el-button type="primary" @click="handleSendChat" :loading="isChatting" :disabled="!chatInput.trim()">
+            <el-icon><Promotion /></el-icon>
+          </el-button>
+        </div>
+          </div>
+        </el-tab-pane>
+        
+        <el-tab-pane label="风格约束" name="style">
+          <StylePanel
+            :project-id="projectId"
+            :characters="characters"
+            :api-key-id="selectedApiKeyId"
+            :model="selectedModel"
+            @config-saved="handleStyleConfigSaved"
+          />
+        </el-tab-pane>
+      </el-tabs>
+    </aside>
+
+    <!-- 大纲生成对话框 -->
+    <el-dialog v-model="showOutlineDialog" title="生成故事大纲" width="500px">
+      <el-form label-width="100px">
+        <el-form-item label="故事梗概">
+          <el-input v-model="outlineForm.premise" type="textarea" :rows="3" placeholder="一句话描述你的故事..." />
+        </el-form-item>
+        <el-form-item label="目标章节数">
+          <el-slider v-model="outlineForm.chapterCount" :min="5" :max="100" show-input />
+        </el-form-item>
+        <el-form-item label="故事类型">
+          <el-select v-model="outlineForm.genre" placeholder="选择类型">
+            <el-option label="奇幻" value="fantasy" />
+            <el-option label="科幻" value="sci-fi" />
+            <el-option label="言情" value="romance" />
+            <el-option label="悬疑" value="mystery" />
+            <el-option label="历史" value="historical" />
+            <el-option label="都市" value="urban" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="生成语言">
+          <el-select v-model="outlineForm.language" placeholder="选择语言">
+            <el-option label="简体中文" value="简体中文" />
+            <el-option label="繁體中文" value="繁體中文" />
+            <el-option label="English" value="English" />
+            <el-option label="日本語" value="日本語" />
+          </el-select>
+        </el-form-item>
+      </el-form>
       <template #footer>
-        <el-button @click="showSnowflakeDialog = false">取消</el-button>
-        <el-button type="primary" @click="runSnowflake" :loading="expanding" :disabled="!snowflakeForm.api_key_id">
-          开始扩展
+        <el-button @click="showOutlineDialog = false">取消</el-button>
+        <el-button type="primary" @click="confirmGenerateOutline" :loading="isGenerating">
+          <el-icon><MagicStick /></el-icon> 开始生成
         </el-button>
       </template>
     </el-dialog>
@@ -223,428 +320,706 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch } from 'vue'
-import { useRouter, useRoute } from 'vue-router'
-import { ElMessage } from 'element-plus'
-import { VueFlow, useVueFlow } from '@vue-flow/core'
-import { Background } from '@vue-flow/background'
-import { Controls } from '@vue-flow/controls'
-import { MiniMap } from '@vue-flow/minimap'
+import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { 
-  ArrowLeft, Share, User, Setting, MagicStick, VideoCamera,
-  Plus, Grid, FullScreen, Check
+  ArrowLeft, ArrowDown, ArrowUp, Plus, Check, Edit, Document, 
+  User, Reading, Folder, MagicStick, ChatDotRound, UserFilled,
+  Promotion, TrendCharts, Sunny, Right, QuestionFilled
 } from '@element-plus/icons-vue'
-import { novelProjectService, storyNodeService, novelUtils } from '@/services/novel'
-import CharacterPanel from '@/components/novel/CharacterPanel.vue'
-import NodeEditor from '@/components/novel/NodeEditor.vue'
+import { useNovelWorkflow } from '@/composables/useNovelWorkflow'
+import StylePanel from './panels/StylePanel.vue'
 
 const props = defineProps({
   projectId: { type: String, required: true }
 })
 
-const router = useRouter()
-const { fitView } = useVueFlow()
+const rightPanelTab = ref('assistant')
 
-const loading = ref(false)
-const expanding = ref(false)
-const project = ref(null)
-const nodes = ref([])
-const edges = ref([])
-const activeTab = ref('graph')
-const selectedNode = ref(null)
-const showNodeDrawer = ref(false)
-const showSnowflakeDialog = ref(false)
+const {
+  project,
+  loading,
+  saving,
+  chapters,
+  selectedChapterId,
+  selectedChapter,
+  characters,
+  apiKeys,
+  selectedApiKeyId,
+  selectedModel,
+  models,
+  loadingModels,
+  currentContent,
+  isGenerating,
+  chatHistory,
+  chatInput,
+  isChatting,
+  loadModels,
+  generateOutline,
+  generateChapterContent,
+  saveChapterContent,
+  sendChat,
+  goBack,
+  init
+} = useNovelWorkflow()
 
-const projectForm = ref({
-  title: '',
+// 本地状态
+const viewMode = ref('read')
+const showCharacterPanel = ref(true)
+const showOutlineDialog = ref(false)
+const hasChanges = ref(false)
+const chatHistoryRef = ref(null)
+const contentRef = ref(null)
+
+// 文本选中相关状态
+const selectedText = ref('')
+const showSelectionPopup = ref(false)
+const popupPosition = ref({ x: 0, y: 0 })
+
+const outlineForm = ref({
   premise: '',
-  logline: '',
-  genre: '',
-  target_word_count: 500000
+  chapterCount: 20,
+  genre: 'fantasy',
+  language: '简体中文'
 })
 
-const snowflakeForm = ref({
-  target_level: 'chapter',
-  chapter_count: 20,
-  api_key_id: ''
+// 计算属性
+const totalWords = computed(() => {
+  return chapters.value.reduce((sum, c) => sum + (c.wordCount || 0), 0)
 })
 
-const apiKeys = ref([])
-
-const loadProject = async () => {
-  loading.value = true
-  try {
-    const res = await novelProjectService.getProject(props.projectId)
-    project.value = res.data || res
-    projectForm.value = { ...project.value }
-  } catch (error) {
-    ElMessage.error('加载项目失败')
-  } finally {
-    loading.value = false
-  }
+// 方法
+const formatWordCount = (count) => {
+  if (!count) return '0'
+  if (count >= 10000) return (count / 10000).toFixed(1) + '万'
+  return count.toString()
 }
 
-const loadGraph = async () => {
-  try {
-    const res = await novelProjectService.getGraph(props.projectId)
-    console.log('Graph API response:', res)
-    const data = res.data || res
-    console.log('Parsed graph data:', data)
-    nodes.value = data.nodes || []
-    edges.value = data.edges || []
-    console.log('Loaded nodes:', nodes.value.length, 'edges:', edges.value.length)
-  } catch (error) {
-    console.error('加载图数据失败:', error)
-  }
+const formatContent = (content) => {
+  if (!content) return ''
+  return content.split('\n').map(p => `<p>${p}</p>`).join('')
 }
 
-const goBack = () => {
-  router.push('/novel')
+const formatMarkdown = (text) => {
+  if (!text) return ''
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n/g, '<br>')
 }
 
-const getNodeTypeText = (type) => {
-  const map = {
-    'premise': '前提',
-    'act': '幕',
-    'chapter': '章节',
-    'scene': '场景',
-    'beat': '节拍',
-    'branch': '分支'
-  }
-  return map[type] || type
+const formatTime = (timestamp) => {
+  if (!timestamp) return ''
+  const date = new Date(timestamp)
+  return date.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })
 }
 
-const addNode = async (nodeType) => {
-  try {
-    const lastNode = nodes.value[nodes.value.length - 1]
-    const newNode = await storyNodeService.createNode({
-      project_id: props.projectId,
-      node_type: nodeType,
-      title: `新${getNodeTypeText(nodeType)}`,
-      order_index: nodes.value.length,
-      position_x: lastNode ? lastNode.position.x : 400,
-      position_y: lastNode ? lastNode.position.y + 150 : 100
-    })
-    await loadGraph()
-    ElMessage.success('节点已添加')
-  } catch (error) {
-    ElMessage.error('添加节点失败')
-  }
-}
-
-const createStructure = async () => {
-  try {
-    await novelProjectService.createStructure(props.projectId, {
-      structure_type: project.value?.structure_type || 'three_act'
-    })
-    await loadGraph()
-    ElMessage.success('结构已生成')
-  } catch (error) {
-    ElMessage.error('生成结构失败')
-  }
-}
-
-const savePositions = async () => {
-  try {
-    const updates = nodes.value.map(n => ({
-      id: n.id,
-      x: n.position.x,
-      y: n.position.y
-    }))
-    await storyNodeService.batchUpdatePositions(updates)
-    ElMessage.success('布局已保存')
-  } catch (error) {
-    ElMessage.error('保存布局失败')
-  }
-}
-
-const onNodeClick = ({ node }) => {
-  selectedNode.value = node
-  showNodeDrawer.value = true
-}
-
-const onEdgeClick = ({ edge }) => {
-  console.log('Edge clicked:', edge)
-}
-
-const onNodesChange = (changes) => {
-  // Vue Flow handles this internally
-}
-
-const onConnect = async (connection) => {
-  try {
-    await storyNodeService.createConnection({
-      project_id: props.projectId,
-      from_node_id: connection.source,
-      to_node_id: connection.target,
-      connection_type: 'sequence'
-    })
-    await loadGraph()
-  } catch (error) {
-    ElMessage.error('创建连接失败')
-  }
-}
-
-const onNodeUpdate = async (nodeId, data) => {
-  try {
-    await storyNodeService.updateNode(nodeId, data)
-    await loadGraph()
-    ElMessage.success('节点已更新')
-  } catch (error) {
-    ElMessage.error('更新节点失败')
-  }
-}
-
-const onNodeCritique = async (nodeId) => {
-  try {
-    const res = await storyNodeService.critiqueNode(nodeId)
-    await loadGraph()
-    ElMessage.success(`评审完成，得分: ${res.overall_score?.toFixed(1)}`)
-  } catch (error) {
-    ElMessage.error('评审失败')
-  }
-}
-
-const onCharacterSelect = (character) => {
-  console.log('Character selected:', character)
-}
-
-const saveProject = async () => {
-  try {
-    await novelProjectService.updateProject(props.projectId, projectForm.value)
-    project.value = { ...project.value, ...projectForm.value }
-    ElMessage.success('设置已保存')
-  } catch (error) {
-    ElMessage.error('保存失败')
-  }
-}
-
-const runSnowflake = async () => {
-  expanding.value = true
-  try {
-    const res = await novelProjectService.snowflakeExpand(props.projectId, snowflakeForm.value)
-    const result = res.data || res
-    showSnowflakeDialog.value = false
-    await loadProject()
-    await loadGraph()
-    ElMessage.success(`扩展完成！生成了 ${result.nodes_created || 0} 个节点`)
-  } catch (error) {
-    ElMessage.error('扩展失败: ' + (error.response?.data?.detail || error.message))
-  } finally {
-    expanding.value = false
-  }
-}
-
-const exportToStudio = async () => {
-  try {
-    await novelProjectService.exportToStudio(props.projectId)
-    ElMessage.success('导出成功，请前往影视工作室查看')
-  } catch (error) {
-    ElMessage.error('导出失败')
-  }
-}
-
-const loadApiKeys = async () => {
-  try {
-    const { get } = await import('@/services/api')
-    const res = await get('/api-keys')
-    apiKeys.value = (res.data?.items || res.items || []).filter(k => k.status === 'active')
-    if (apiKeys.value.length > 0 && !snowflakeForm.value.api_key_id) {
-      snowflakeForm.value.api_key_id = apiKeys.value[0].id
+const selectChapter = async (chapterId) => {
+  if (chapterId === selectedChapterId.value) return
+  
+  if (hasChanges.value) {
+    // 提示用户是否放弃更改
+    try {
+      await ElMessageBox.confirm('当前章节有未保存的更改，是否放弃？', '提示', {
+        confirmButtonText: '放弃更改',
+        cancelButtonText: '继续编辑',
+        type: 'warning'
+      })
+      hasChanges.value = false
+    } catch {
+      return // 用户选择继续编辑
     }
-  } catch (error) {
-    console.error('加载API密钥失败:', error)
+  }
+  
+  selectedChapterId.value = chapterId
+  // 强制更新内容
+  const chapter = chapters.value.find(c => c.id === chapterId)
+  if (chapter) {
+    currentContent.value = chapter.content || ''
   }
 }
 
+const handleContentChange = () => {
+  hasChanges.value = true
+}
+
+const handleSave = async () => {
+  if (!selectedChapterId.value) return
+  await saveChapterContent(selectedChapterId.value, currentContent.value)
+  hasChanges.value = false
+}
+
+const handleApiKeyChange = async (keyId) => {
+  await loadModels(keyId)
+}
+
+const handleGenerateOutline = () => {
+  outlineForm.value.premise = project.value?.premise || ''
+  showOutlineDialog.value = true
+}
+
+const confirmGenerateOutline = async () => {
+  if (!outlineForm.value.premise) {
+    ElMessage.warning('请输入故事梗概')
+    return
+  }
+  await generateOutline(outlineForm.value.premise, outlineForm.value.chapterCount, outlineForm.value.language)
+  showOutlineDialog.value = false
+}
+
+const handleGenerateChapter = async () => {
+  if (!selectedChapterId.value) return
+  await generateChapterContent(selectedChapterId.value)
+}
+
+const handleContinueWrite = async () => {
+  const prompt = `请基于以下内容继续创作：\n\n${currentContent.value.slice(-500)}\n\n要求：保持文风一致，自然衔接，约300-500字。`
+  await sendChat(prompt)
+}
+
+const handleSendChat = async () => {
+  if (!chatInput.value.trim()) return
+  const message = chatInput.value
+  chatInput.value = ''
+  await sendChat(message)
+  await nextTick()
+  scrollChatToBottom()
+}
+
+const sendQuickChat = async (message) => {
+  chatInput.value = message
+  await handleSendChat()
+}
+
+const handleStyleConfigSaved = (config) => {
+  ElMessage.success('风格约束已保存，将应用于后续内容生成')
+}
+
+// 文本选中处理
+const handleTextSelection = (event) => {
+  const selection = window.getSelection()
+  const text = selection.toString().trim()
+  
+  if (text && text.length > 0) {
+    selectedText.value = text
+    // 计算弹窗位置
+    const range = selection.getRangeAt(0)
+    const rect = range.getBoundingClientRect()
+    popupPosition.value = {
+      x: rect.left + (rect.width / 2) - 100,
+      y: rect.top - 50 + window.scrollY
+    }
+    showSelectionPopup.value = true
+  } else {
+    showSelectionPopup.value = false
+    selectedText.value = ''
+  }
+}
+
+// 处理选中文本操作
+const handleSelectionAction = async (action) => {
+  const text = selectedText.value
+  showSelectionPopup.value = false
+  rightPanelTab.value = 'assistant' // 切换到AI助手面板
+  
+  let prompt = ''
+  switch (action) {
+    case 'chat':
+      prompt = `请针对以下选中的文本内容进行分析或回答问题：\n\n"${text}"\n\n请问您想了解什么？`
+      chatInput.value = `关于这段内容："${text.slice(0, 100)}${text.length > 100 ? '...' : ''}"`
+      break
+    case 'continue':
+      prompt = `请基于以下内容继续创作，保持文风一致，自然衔接：\n\n"${text}"\n\n要求：约300-500字，承接上文风格。`
+      await sendChat(prompt)
+      break
+    case 'optimize':
+      prompt = `请对以下文本进行优化润色，保持原意不变，提升文学性和可读性：\n\n"${text}"\n\n请给出优化后的版本。`
+      await sendChat(prompt)
+      break
+    case 'explain':
+      prompt = `请分析以下文本的写作技巧和特点：\n\n"${text}"\n\n从叙事手法、人物刻画、氛围营造等角度进行分析。`
+      await sendChat(prompt)
+      break
+  }
+  
+  selectedText.value = ''
+  window.getSelection()?.removeAllRanges()
+}
+
+// 点击其他地方关闭弹窗
+const handleClickOutside = (event) => {
+  if (showSelectionPopup.value && !event.target.closest('.selection-popup')) {
+    showSelectionPopup.value = false
+  }
+}
+
+const scrollChatToBottom = () => {
+  if (chatHistoryRef.value) {
+    const el = chatHistoryRef.value.$el || chatHistoryRef.value
+    el.scrollTop = el.scrollHeight
+  }
+}
+
+// 监听聊天历史变化，自动滚动
+watch(chatHistory, () => {
+  nextTick(scrollChatToBottom)
+}, { deep: true })
+
+// 初始化
 onMounted(() => {
-  loadProject()
-  loadGraph()
-  loadApiKeys()
+  init()
+  document.addEventListener('click', handleClickOutside)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('click', handleClickOutside)
 })
 </script>
 
 <style scoped>
-@import '@vue-flow/core/dist/style.css';
-@import '@vue-flow/core/dist/theme-default.css';
-@import '@vue-flow/controls/dist/style.css';
-@import '@vue-flow/minimap/dist/style.css';
-
-.novel-studio {
-  height: 100vh;
+.novel-studio-layout {
   display: flex;
-  flex-direction: column;
+  height: 100vh;
   background: #f5f7fa;
 }
 
-.studio-header {
+/* 左侧边栏 */
+.sidebar-left {
+  width: 280px;
+  background: #fff;
+  border-right: 1px solid #e4e7ed;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  padding: 16px;
+  display: flex;
   align-items: center;
-  padding: 12px 24px;
-  background: #ffffff;
+  gap: 8px;
   border-bottom: 1px solid #e4e7ed;
 }
 
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.project-info {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.project-info h2 {
+.sidebar-header h3 {
   margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.back-btn {
+  padding: 4px;
+}
+
+.project-stats {
+  display: flex;
+  padding: 12px 16px;
+  gap: 16px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
   font-size: 18px;
+  font-weight: 600;
+  color: #409eff;
 }
 
-.header-center {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.header-right {
-  display: flex;
-  gap: 12px;
-}
-
-.progress-section {
-  padding: 8px 24px;
-  background: #ffffff;
-  border-bottom: 1px solid #e4e7ed;
-}
-
-.progress-info {
-  display: flex;
-  justify-content: space-between;
+.stat-label {
   font-size: 12px;
   color: #909399;
-  margin-bottom: 4px;
 }
 
-.studio-content {
+.chapter-list {
   flex: 1;
   overflow: hidden;
 }
 
-.graph-container {
+.chapter-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  font-weight: 500;
+  color: #606266;
+}
+
+.empty-chapters {
+  padding: 20px;
+}
+
+.chapter-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+}
+
+.chapter-item:hover {
+  background: #f5f7fa;
+}
+
+.chapter-item.active {
+  background: #ecf5ff;
+  border-left-color: #409eff;
+}
+
+.chapter-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.chapter-meta {
+  margin-top: 4px;
+  margin-left: 24px;
+  font-size: 12px;
+  color: #909399;
+}
+
+.character-quick {
+  border-top: 1px solid #e4e7ed;
+  padding: 12px 16px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  color: #606266;
+}
+
+.character-list {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.character-tag {
+  padding: 4px 8px;
+  background: #f0f2f5;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* 主内容区 */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.content-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: #fff;
+  border-bottom: 1px solid #e4e7ed;
+}
+
+.toolbar-center {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.current-chapter {
+  color: #303133;
+}
+
+.content-area {
+  flex: 1;
+  overflow: auto;
+  padding: 20px;
+}
+
+.read-view, .write-view {
+  max-width: 800px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.read-view {
+  padding: 40px;
+}
+
+.novel-content h1 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 24px;
+  color: #303133;
+}
+
+.chapter-summary {
+  margin-bottom: 24px;
+}
+
+.chapter-text {
+  font-size: 16px;
+  line-height: 2;
+  color: #303133;
+}
+
+.chapter-text p {
+  text-indent: 2em;
+  margin-bottom: 16px;
+}
+
+.empty-content {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.write-view {
+  padding: 20px;
+}
+
+.content-editor :deep(.el-textarea__inner) {
+  font-size: 16px;
+  line-height: 2;
+  border: none;
+  padding: 20px;
+  min-height: 500px;
+}
+
+.editor-stats {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 20px;
+  font-size: 12px;
+  color: #909399;
+  border-top: 1px solid #e4e7ed;
+}
+
+.unsaved {
+  color: #e6a23c;
+}
+
+.no-selection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+/* 右侧AI助手 */
+.sidebar-right {
+  width: 360px;
+  background: #fff;
+  border-left: 1px solid #e4e7ed;
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-assistant {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.assistant-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  border-bottom: 1px solid #e4e7ed;
+}
+
+.ai-config {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-bottom: 1px solid #e4e7ed;
+}
+
+.quick-actions {
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid #e4e7ed;
+}
+
+.chat-history {
+  flex: 1;
+  overflow: hidden;
+}
+
+.chat-empty {
+  padding: 20px;
+  color: #606266;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.chat-empty ul {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+
+.chat-message {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.chat-message.user {
+  background: #f5f7fa;
+}
+
+.message-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e4e7ed;
+  flex-shrink: 0;
+}
+
+.chat-message.user .message-avatar {
+  background: #409eff;
+  color: #fff;
+}
+
+.chat-message.assistant .message-avatar {
+  background: #67c23a;
+  color: #fff;
+}
+
+.message-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.message-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #303133;
+}
+
+.message-time {
+  font-size: 12px;
+  color: #909399;
+  margin-top: 4px;
+}
+
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+}
+
+.typing-indicator span {
+  width: 8px;
+  height: 8px;
+  background: #c0c4cc;
+  border-radius: 50%;
+  animation: typing 1s infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.chat-input {
+  padding: 12px 16px;
+  border-top: 1px solid #e4e7ed;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.chat-input .el-textarea {
+  flex: 1;
+}
+
+.chat-input .el-button {
+  flex-shrink: 0;
+}
+
+.right-panel-tabs {
   height: 100%;
   display: flex;
   flex-direction: column;
 }
 
-.graph-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  background: #ffffff;
-  border-bottom: 1px solid #e4e7ed;
-}
-
-.flow-wrapper {
+.right-panel-tabs :deep(.el-tabs__content) {
   flex: 1;
-  background: #f8f9fa;
+  overflow: auto;
 }
 
-.story-node {
-  background: #ffffff;
-  border: 2px solid #dcdfe6;
+.right-panel-tabs :deep(.el-tab-pane) {
+  height: 100%;
+}
+
+/* 文本选中弹窗样式 */
+.selection-popup {
+  position: fixed;
+  z-index: 9999;
+  background: white;
   border-radius: 8px;
-  padding: 12px;
-  min-width: 200px;
-  max-width: 280px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: 8px;
+  animation: popupFadeIn 0.15s ease-out;
 }
 
-.story-node.chapter { border-color: #409eff; }
-.story-node.scene { border-color: #67c23a; }
-.story-node.beat { border-color: #e6a23c; }
-.story-node.branch { border-color: #909399; border-style: dashed; }
-.story-node.revision_needed { border-color: #f56c6c; }
-.story-node.approved { border-color: #67c23a; }
+.selection-popup::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid white;
+}
 
-.node-header {
+.popup-actions {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
+  gap: 4px;
 }
 
-.node-type {
-  font-size: 11px;
-  color: #909399;
-  text-transform: uppercase;
-}
-
-.node-title {
-  font-weight: 600;
-  font-size: 14px;
-  margin-bottom: 6px;
-}
-
-.node-summary {
+.popup-actions .el-button {
+  padding: 6px 10px;
   font-size: 12px;
-  color: #606266;
-  line-height: 1.4;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
-.node-footer {
-  display: flex;
-  gap: 12px;
-  margin-top: 8px;
-  font-size: 11px;
-  color: #909399;
-}
-
-.characters-container,
-.settings-container {
-  padding: 24px;
-  height: 100%;
-  overflow-y: auto;
-  background: #ffffff;
-}
-
-.snowflake-dialog p {
-  color: #606266;
-  margin-bottom: 20px;
-}
-
-.form-tip {
-  margin-top: 8px;
-  font-size: 12px;
-  color: #909399;
-}
-
-.form-tip a {
-  color: var(--primary-color);
-}
-
-.empty-canvas {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg-tertiary, #f5f7fa);
-}
-
-.empty-actions {
-  display: flex;
-  gap: 12px;
-  margin-top: 16px;
-}
-
-.node-summary {
-  line-clamp: 2;
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 </style>

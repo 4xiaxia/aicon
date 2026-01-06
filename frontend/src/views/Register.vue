@@ -157,7 +157,7 @@ const handleRegister = async () => {
 <style scoped>
 .register-form {
   width: 100%;
-  padding: 0;
+  padding: 24px;
 }
 
 /* 表单标题 */

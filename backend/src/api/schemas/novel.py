@@ -368,6 +368,9 @@ class SnowflakeExpandRequest(BaseModel):
     target_level: str = Field("chapter", description="扩展级别: premise/chapter/scene")
     chapter_count: int = Field(20, ge=5, le=100, description="目标章节数")
     api_key_id: Optional[str] = None
+    model: Optional[str] = Field(None, description="AI模型名称")
+    premise: Optional[str] = Field(None, description="故事梗概（可选，覆盖项目梗概）")
+    language: str = Field("简体中文", description="生成语言: 简体中文/繁體中文/English/日本語")
 
 
 class StructureTemplateRequest(BaseModel):

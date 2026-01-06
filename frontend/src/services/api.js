@@ -6,7 +6,7 @@ import router from '@/router'
 // 创建axios实例
 const api = axios.create({
   baseURL: '/api/v1',
-  timeout: 30000,
+  timeout: 300000,  // 5分钟超时，用于长时间AI生成任务
   headers: {
     'Content-Type': 'application/json'
   }
@@ -65,7 +65,7 @@ api.interceptors.response.use(
 
         case 400:
           // 业务错误
-          error.message = data.message
+          ElMessage.error(data.detail || data.message || '请求失败')
           break
 
         case 422:

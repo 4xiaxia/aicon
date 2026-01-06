@@ -29,7 +29,11 @@ class CustomProvider(BaseLLMProvider):
         max_concurrency: int = 5,
         base_url: str = "https://api.siliconflow.cn/v1",
     ):
-        self.client = AsyncOpenAI(api_key=api_key, base_url=base_url)
+        self.client = AsyncOpenAI(
+            api_key=api_key, 
+            base_url=base_url,
+            timeout=300.0  # 5分钟超时，用于长文本生成
+        )
         self.base_url = base_url
         self.api_key = api_key
         self.semaphore = asyncio.Semaphore(max_concurrency)

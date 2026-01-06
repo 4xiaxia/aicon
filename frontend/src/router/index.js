@@ -20,6 +20,7 @@ const Settings = () => import('@/views/Settings.vue')
 // 小说创作系统页面
 const NovelProjects = () => import('@/views/novel/NovelProjects.vue')
 const NovelStudio = () => import('@/views/novel/NovelStudio.vue')
+const NovelWorkflow = () => import('@/views/novel/NovelWorkflow.vue')
 
 const routes = [
   {
@@ -219,6 +220,12 @@ const routes = [
         path: ':projectId/studio',
         name: 'NovelStudio',
         component: NovelStudio,
+        props: true
+      },
+      {
+        path: ':projectId/workflow',
+        name: 'NovelWorkflow',
+        component: NovelWorkflow,
         props: true
       }
     ]

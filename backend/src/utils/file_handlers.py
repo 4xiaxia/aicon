@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
 import aiofiles
-import magic
+import filetype
 from fastapi import UploadFile
 
 from src.core.logging import get_logger
@@ -204,10 +204,11 @@ class FileHandler:
         file_content = file.file.read(1024)
         file.file.seek(0)  # 重置到文件开头
 
-        # 检测MIME类型
+        # 检测MIME类型 (使用纯Python的filetype库，无需系统依赖)
         try:
-            mime_type = magic.from_buffer(file_content, mime=True)
-            file_type_mime = cls.get_file_type_from_mime(mime_type)
+            kind = filetype.guess(file_content)
+            mime_type = kind.mime if kind else None
+            file_type_mime = cls.get_file_type_from_mime(mime_type) if mime_type else None
         except Exception as e:
             logger.warning(f"MIME类型检测失败: {e}")
             mime_type = None

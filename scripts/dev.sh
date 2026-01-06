@@ -46,7 +46,7 @@ setup_env() {
 start_docker() {
     log_info "启动 Docker 基础设施..."
     cd "$PROJECT_ROOT"
-    docker-compose up -d
+    docker compose up -d
     sleep 3
     log_success "Docker 服务已启动 (PostgreSQL, Redis, MinIO)"
 }
@@ -149,7 +149,7 @@ stop_all() {
     echo
     if [[ $REPLY =~ ^[Yy]$ ]]; then
         cd "$PROJECT_ROOT"
-        docker-compose down
+        docker compose down
         log_success "Docker 服务已停止"
     fi
 }

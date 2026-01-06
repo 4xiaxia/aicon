@@ -185,6 +185,9 @@ async def snowflake_expand_novel(
         target_level=data.target_level,
         chapter_count=data.chapter_count,
         api_key_id=UUID(data.api_key_id) if data.api_key_id else None,
+        model=data.model,
+        premise_override=data.premise,
+        language=data.language,
     )
     return result
 
@@ -203,7 +206,19 @@ class NovelLLMService:
             kwargs["response_format"] = {"type": "json_object"}
         
         response = await self.provider.completions(model=model, messages=messages, **kwargs)
-        return response.choices[0].message.content
+        
+        # 提取响应内容
+        if hasattr(response, 'choices') and response.choices:
+            content = response.choices[0].message.content
+        elif isinstance(response, dict):
+            content = response.get('choices', [{}])[0].get('message', {}).get('content', '')
+        else:
+            content = str(response)
+        
+        if not content:
+            raise ValueError("LLM返回空响应")
+        
+        return content
 
 
 @router.post("/{project_id}/create-structure")

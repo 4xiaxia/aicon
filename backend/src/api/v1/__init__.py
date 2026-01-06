@@ -47,6 +47,8 @@ from .generation_history import router as generation_history_router
 from .novel_projects import router as novel_projects_router
 from .novel_nodes import router as novel_nodes_router
 from .novel_characters import router as novel_characters_router
+from .novel_tools import router as novel_tools_router
+from .novel_styles import router as novel_styles_router
 
 # 注册路由
 api_router.include_router(auth_router, prefix="/auth", tags=["认证"])
@@ -76,5 +78,7 @@ api_router.include_router(generation_history_router, prefix="/movie", tags=["电
 api_router.include_router(novel_projects_router, prefix="/novel/projects", tags=["小说-项目管理"])
 api_router.include_router(novel_nodes_router, prefix="/novel", tags=["小说-节点管理"])
 api_router.include_router(novel_characters_router, prefix="/novel", tags=["小说-角色管理"])
+api_router.include_router(novel_tools_router, prefix="/novel/tools", tags=["小说-创作工具"])
+api_router.include_router(novel_styles_router, prefix="/novel/styles", tags=["小说-风格管理"])
 
 __all__ = ["api_router"]

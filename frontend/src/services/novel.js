@@ -154,6 +154,13 @@ export const storyNodeService = {
   },
 
   /**
+   * AI生成节点内容
+   */
+  async generateNodeContent(nodeId, data = {}) {
+    return await post(`/novel/nodes/${nodeId}/generate`, data)
+  },
+
+  /**
    * AI评审节点
    */
   async critiqueNode(nodeId, data = {}) {
